@@ -1,0 +1,681 @@
+{
+  "late_payment_model": {
+    "unit": "one rent period, scored 7 days before due; late = not fully paid by due + 3 days",
+    "train_rows": 8103,
+    "test_rows": 1597,
+    "test_window": "due dates 2026-09-07 to 2026-12-07",
+    "test_late_rate": 0.329,
+    "train_late_rate": 0.178,
+    "proactive_test_rows": 1407,
+    "proactive_test_late_rate": 0.252,
+    "test_months": 4,
+    "results": {
+      "Rules: late last period (yes/no)": {
+        "auc": 0.793,
+        "precision_at_10_per_month": 0.725,
+        "proactive_auc": 0.738,
+        "proactive_precision_at_10_per_month": 0.55
+      },
+      "Rules: share of past periods paid late": {
+        "auc": 0.752,
+        "precision_at_10_per_month": 0.725,
+        "proactive_auc": 0.734,
+        "proactive_precision_at_10_per_month": 0.575
+      },
+      "Logistic regression": {
+        "auc": 0.782,
+        "precision_at_10_per_month": 0.725,
+        "proactive_auc": 0.741,
+        "proactive_precision_at_10_per_month": 0.625,
+        "auc_95ci": [
+          0.757,
+          0.804
+        ]
+      },
+      "Gradient boosting": {
+        "auc": 0.771,
+        "precision_at_10_per_month": 0.725,
+        "proactive_auc": 0.751,
+        "proactive_precision_at_10_per_month": 0.525
+      }
+    },
+    "paired_bootstrap_all_test_rows": {
+      "lr_minus_rule_auc_mean": -0.012,
+      "lr_minus_rule_auc_95ci": [
+        -0.024,
+        -0.001
+      ]
+    },
+    "logistic_coefficients_standardised": {
+      "late_last3": 0.656,
+      "max_delay": 0.32,
+      "late_share_recent_minus_all": -0.279,
+      "year_end_due": 0.211,
+      "mean_delay": 0.134,
+      "last_late": 0.124,
+      "last_delay": -0.123,
+      "cycle_months": 0.114,
+      "months_into_lease": -0.084,
+      "late_share": -0.063,
+      "log_rent": 0.052,
+      "prior_periods": -0.042,
+      "custom_due_day": 0.033,
+      "open_prior_periods": 0.015
+    },
+    "features_used": [
+      "prior_periods",
+      "late_share",
+      "mean_delay",
+      "last_delay",
+      "last_late",
+      "late_last3",
+      "max_delay",
+      "open_prior_periods",
+      "late_share_recent_minus_all",
+      "months_into_lease",
+      "cycle_months",
+      "log_rent",
+      "year_end_due",
+      "custom_due_day"
+    ],
+    "features_excluded_on_purpose": [
+      "tenant name",
+      "business/individual",
+      "email/phone",
+      "city/neighbourhood",
+      "any demographic or personal attribute"
+    ]
+  },
+  "data_quality_checks": {
+    "duplicate_receipts": {
+      "flags": 171,
+      "true_flags": 71,
+      "precision": 0.415,
+      "planted": 68,
+      "recall": 1.0
+    },
+    "expense_amount_typos": {
+      "flags": 47,
+      "true_flags": 47,
+      "precision": 1.0,
+      "planted": 64,
+      "recall": 0.734
+    },
+    "note": "Rules were written before looking at the planted records; Tukey far-out fence (Q3 + 3 x IQR) per category, and same lease + same amount within 2 days."
+  },
+  "candidates_landlord_a": {
+    "total": 1813,
+    "by_type": {
+      "overdue_follow_up": 120,
+      "renewal_offer": 35,
+      "pre_due_reminder": 16,
+      "vacant_unit": 671,
+      "data_quality_check": 115,
+      "stale_issue": 856
+    },
+    "seconds": 6.0
+  },
+  "explanations": {
+    "llm": "lmstudio:qwen/qwen3.5-9b",
+    "actions_explained": 30,
+    "cite_only_real_fields": 1.0,
+    "all_numbers_grounded": 1.0,
+    "draft_messages": 15,
+    "fell_back_to_template": 0,
+    "details": [
+      {
+        "type": "overdue_follow_up",
+        "subject": "Rahel Bekele - Lakeview Whole-Floor 18 Floor",
+        "priority": 3.5421,
+        "reason": "The tenant has two periods of rent overdue totaling 347,400 ETB, with the oldest payment now 365 days past due since December 7, 2025.",
+        "message": "Dear Rahel Bekele, we hope you are well. We noticed that rent for two periods at Lakeview Whole-Floor 18 Floor is currently overdue, with a total balance of 347,400 ETB. The oldest payment was due on December 7, 2025. Please let us know when we can expect this amount to be settled so we can update our records. Thank you for your attention to this matter. Your landlord",
+        "cited_fields": [
+          "tenant_name",
+          "property_name",
+          "overdue_periods",
+          "overdue_amount_etb",
+          "oldest_days_overdue",
+          "oldest_due_date"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "overdue_follow_up",
+        "subject": "Michael Abebe - Room 0204",
+        "priority": 3.5143,
+        "reason": "The rent for Room 0204 is currently overdue by two periods, with the oldest payment being 365 days past due since December 7, 2025.",
+        "message": "Dear Michael Abebe, this is a friendly reminder regarding the unpaid rent for Room 0204 at Acacia Root-Building 8 Building. There are currently two overdue periods totaling 325,800.0 ETB, with the oldest payment being 365 days past its due date of December 7, 2025. Please arrange to settle this balance at your earliest convenience. Thank you for your attention to this matter.\n\nYour landlord",
+        "cited_fields": [
+          "tenant_name",
+          "property_name",
+          "overdue_periods",
+          "overdue_amount_etb",
+          "oldest_days_overdue",
+          "oldest_due_date"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "overdue_follow_up",
+        "subject": "Abel Kebede - Room 0305",
+        "priority": 3.4794,
+        "reason": "The rent for Room 0305 is currently overdue by two periods totaling 300,600 ETB, with the oldest payment now 346 days past due since December 26, 2025.",
+        "message": "Dear Abel Kebede, this is a friendly reminder regarding the rent for Room 0305 at Lakeview Root-Building 11 Building. We have noticed that two periods of rent are currently outstanding, totaling 300,600 ETB. Please arrange to settle this balance at your earliest convenience. Thank you for your attention to this matter. Your landlord",
+        "cited_fields": [
+          "tenant_name",
+          "property_name",
+          "top_level_property_name",
+          "overdue_periods",
+          "overdue_amount_etb",
+          "oldest_days_overdue",
+          "oldest_due_date"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "overdue_follow_up",
+        "subject": "Hana Getachew - Room 0305",
+        "priority": 3.4481,
+        "reason": "The tenant has two overdue rent periods totaling 279,600 ETB, with the oldest payment now 359 days past due since December 13, 2025.",
+        "message": "Dear Hana Getachew, we hope you are well. We noticed that rent for Room 0305 at Cedar Site-Complex 1 Site is currently overdue by two periods, totaling 279,600 ETB. Please let us know when we can expect the payment or if there are any issues preventing it. Thank you for your attention to this matter. Your landlord",
+        "cited_fields": [
+          "tenant_name",
+          "property_name",
+          "top_level_property_name",
+          "overdue_periods",
+          "overdue_amount_etb",
+          "oldest_days_overdue",
+          "oldest_due_date"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "overdue_follow_up",
+        "subject": "Hana Fikadu - Crown Standalone-Room 58 Room",
+        "priority": 3.3296,
+        "reason": "Hana Fikadu has two periods of rent overdue totaling 212,600 ETB, with the oldest payment now 358 days past due since December 14, 2025.",
+        "message": "Dear Hana, we hope you are well. We noticed that your rent for Crown Standalone-Room 58 Room is currently overdue by two periods, totaling 212,600 ETB. The oldest payment was due on December 14, 2025. Please let us know when we can expect this amount to be settled so we can update our records. Thank you for your attention to this matter. Your landlord",
+        "cited_fields": [
+          "tenant_name",
+          "property_name",
+          "overdue_periods",
+          "overdue_amount_etb",
+          "oldest_days_overdue",
+          "oldest_due_date"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "renewal_offer",
+        "subject": "Rahel Mekonnen - Room 0205",
+        "priority": 2.4977,
+        "reason": "The lease for Room 0205 ends in only 18 days, which is within the 60-day window requiring action to offer renewal.",
+        "message": "Dear Rahel Mekonnen, your lease for Room 0205 at Unity Root-Building 1 Building ends on December 25, 2026. We would like to offer you a renewal of your tenancy. Please let us know if you are interested in continuing your stay. Best regards, Your landlord",
+        "cited_fields": [
+          "end_date",
+          "days_until_end"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "renewal_offer",
+        "subject": "Tesfaye Assefa - Blue Nile Whole-Floor 9 Floor",
+        "priority": 2.4817,
+        "reason": "The lease for the property 'Blue Nile Whole-Floor 9 Floor' ends in 28 days, which is within the 60-day window requiring a renewal offer.",
+        "message": "Dear Tesfaye Assefa, Your lease for Blue Nile Whole-Floor 9 Floor is set to end on January 4, 2027. We would like to offer you a renewal of your tenancy. Please let us know if you are interested in continuing.",
+        "cited_fields": [
+          "property_name",
+          "end_date",
+          "days_until_end"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "renewal_offer",
+        "subject": "Bereket Abebe - Room 0103",
+        "priority": 2.4314,
+        "reason": "The lease for Room 0103 ends in only 9 days, requiring immediate action to offer renewal before the term expires.",
+        "message": "Dear Bereket Abebe, your lease for Room 0103 at Unity Root-Building 5 Building is set to end on December 16, 2026. We would like to offer you a renewal of your tenancy. Please let us know if you are interested in continuing your stay. Best regards, Your landlord",
+        "cited_fields": [
+          "property_name",
+          "end_date",
+          "days_until_end"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "renewal_offer",
+        "subject": "Nahom Tesfaye - Room 0305",
+        "priority": 2.4156,
+        "reason": "The lease for Room 0305 ends in only 7 days, requiring immediate action to offer renewal before the term expires.",
+        "message": "Dear Nahom Tesfaye, Your lease for Room 0305 at Green Valley Site-Complex 2 Site will end on December 14, 2026. We would like to offer you a renewal of your tenancy. Please let us know if you are interested in continuing your stay. Best regards, Your landlord",
+        "cited_fields": [
+          "property_name",
+          "end_date",
+          "days_until_end"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "renewal_offer",
+        "subject": "Bereket Mekonnen - Room 0102",
+        "priority": 2.3844,
+        "reason": "The lease for Room 0102 ends in only 9 days, requiring immediate action to offer renewal before the term expires.",
+        "message": "Dear Bereket Mekonnen, Your lease for Room 0102 at Lakeview Root-Floor 2 Floor ends on December 16, 2026. Since there are only 9 days remaining, we would like to offer you a renewal of your tenancy. Please let us know if you are interested in continuing your stay. Best regards, Your landlord",
+        "cited_fields": [
+          "property_name",
+          "end_date",
+          "days_until_end"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "pre_due_reminder",
+        "subject": "Michael Abebe - Room 0110",
+        "priority": 1.9608,
+        "reason": "Rent for Room 0110 is due on 2026-12-10 and only 3 days remain, with a high probability of late payment based on the tenant's history.",
+        "message": "Dear Michael Abebe, this is a friendly reminder that rent for Room 0110 of 72,450 ETB is due on December 10, 2026. We appreciate your prompt attention to this matter. Thank you.",
+        "cited_fields": [
+          "property_name",
+          "due_date",
+          "days_until_due",
+          "amount_due_etb",
+          "late_probability"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "vacant_unit",
+        "subject": "Room 0609 - Green Valley Site-Complex 2 Site",
+        "priority": 1.7435,
+        "reason": "Room 0609 has been vacant for 1112 days, which exceeds the 30-day threshold defined by the rule.",
+        "message": null,
+        "cited_fields": [
+          "unit_name",
+          "days_vacant"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "vacant_unit",
+        "subject": "Room 0202 - Crown Root-Building 4 Building",
+        "priority": 1.7435,
+        "reason": "Room 0202 has been vacant for 1112 days, which exceeds the 30-day threshold defined by the rule.",
+        "message": null,
+        "cited_fields": [
+          "unit_name",
+          "days_vacant"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "vacant_unit",
+        "subject": "Room 0506 - Green Valley Site-Complex 2 Site",
+        "priority": 1.7425,
+        "reason": "Room 0506 has been vacant for 736 days, which exceeds the 30-day threshold defined by the rule.",
+        "message": null,
+        "cited_fields": [
+          "unit_name",
+          "days_vacant"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "vacant_unit",
+        "subject": "Room 0202 - Hilltop Whole-Building 14 Building",
+        "priority": 1.741,
+        "reason": "Room 0202 has been vacant for 1113 days, which exceeds the 30-day threshold triggering this task.",
+        "message": null,
+        "cited_fields": [
+          "unit_name",
+          "days_vacant"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "vacant_unit",
+        "subject": "Room 0307 - Green Valley Site-Complex 2 Site",
+        "priority": 1.7385,
+        "reason": "Room 0307 has been vacant for 745 days since November 22, 2024, which exceeds the 30-day threshold defined by the rule.",
+        "message": null,
+        "cited_fields": [
+          "unit_name",
+          "vacant_since",
+          "days_vacant"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "pre_due_reminder",
+        "subject": "Ermias Tefera - Room 0203",
+        "priority": 1.7042,
+        "reason": "Rent for Room 0203 is due on 2026-12-11 and only 4 days remain, with a 51% probability of late payment based on the tenant's history.",
+        "message": "Dear Ermias Tefera, this is a friendly reminder that rent for Room 0203 is due on December 11, 2026. Please ensure the payment of 58,100 ETB is processed by then to avoid any inconvenience. Thank you for your attention to this matter. Your landlord",
+        "cited_fields": [
+          "property_name",
+          "due_date",
+          "days_until_due",
+          "late_probability"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "pre_due_reminder",
+        "subject": "Saron Kassahun - Horizon Whole-Floor 12 Floor",
+        "priority": 1.6327,
+        "reason": "Rent is due on 2026-12-10 and only 3 days remain, with a high probability (0.62) of late payment based on the tenant's history of paying late in 7 out of 12 past periods.",
+        "message": "Dear Saron Kassahun, this is a friendly reminder that rent of 29750.0 ETB for Horizon Whole-Floor 12 Floor is due on 2026-12-10. We appreciate your prompt attention to this matter. Thank you!",
+        "cited_fields": [
+          "due_date",
+          "days_until_due",
+          "late_probability",
+          "past_periods_paid_late",
+          "amount_due_etb"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "pre_due_reminder",
+        "subject": "Hana Wolde - Room 0103",
+        "priority": 1.5659,
+        "reason": "Rent for Room 0103 is due on 2026-12-14 and there are only 7 days remaining, with a high probability of late payment based on the tenant's history.",
+        "message": "Dear Hana Wolde, this is a friendly reminder that rent for Room 0103 is due on December 14, 2026. Please ensure the payment of 58,200 ETB is processed by then to avoid any late fees. Thank you for your attention to this matter. Best regards, Your landlord",
+        "cited_fields": [
+          "property_name",
+          "due_date",
+          "days_until_due",
+          "late_probability",
+          "tenant_name"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "pre_due_reminder",
+        "subject": "Henok Kebede - Room 0201",
+        "priority": 1.5623,
+        "reason": "Rent for Room 0201 is due on 2026-12-13 and there are only 6 days remaining, with a model indicating a 50% chance of late payment based on Henok Kebede's history.",
+        "message": "Dear Henok, this is a friendly reminder that rent for Room 0201 of ETB 58,800.0 is due on December 13, 2026. We appreciate your prompt attention to this matter. Thank you, Your landlord",
+        "cited_fields": [
+          "tenant_name",
+          "property_name",
+          "due_date",
+          "days_until_due",
+          "amount_due_etb",
+          "late_probability"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "data_quality_check",
+        "subject": "Expense Repairs 2025-10-21",
+        "priority": 1.3873,
+        "reason": "The repair expense of 200,000 ETB for the Ground Floor property on 2025-10-21 is flagged as an error because it significantly exceeds the category's upper fence limit of 45,150 ETB.",
+        "message": null,
+        "cited_fields": [
+          "category",
+          "property_name",
+          "occurred_on",
+          "amount_etb",
+          "upper_fence_etb",
+          "check"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "data_quality_check",
+        "subject": "Expense Repairs 2026-08-02",
+        "priority": 1.386,
+        "reason": "The repair expense of 198,500 ETB for Floor 1 is significantly higher than the established upper fence of 45,150 ETB for this category, indicating a potential data error.",
+        "message": null,
+        "cited_fields": [
+          "category",
+          "property_name",
+          "amount_etb",
+          "upper_fence_etb",
+          "check"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "data_quality_check",
+        "subject": "Expense Repairs 2025-10-21",
+        "priority": 1.3795,
+        "reason": "The repair expense of 191,500 ETB for Room 0106 on 2025-10-21 is flagged as an error because it significantly exceeds the upper fence limit of 45,150 ETB for the Repairs category.",
+        "message": null,
+        "cited_fields": [
+          "category",
+          "property_name",
+          "occurred_on",
+          "amount_etb",
+          "upper_fence_etb",
+          "check"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "data_quality_check",
+        "subject": "Expense Staff 2026-02-22",
+        "priority": 1.3761,
+        "reason": "The expense of 188,000 ETB for the 'Staff' category on 2026-02-22 is significantly higher than the upper fence limit of 42,450 ETB, indicating a potential data error.",
+        "message": null,
+        "cited_fields": [
+          "category",
+          "property_name",
+          "occurred_on",
+          "amount_etb",
+          "upper_fence_etb",
+          "check"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "data_quality_check",
+        "subject": "Expense Marketing 2025-08-05",
+        "priority": 1.3732,
+        "reason": "The expense of 185,000 ETB for Marketing on Ground Floor is significantly higher than the upper fence limit of 46,100 ETB, indicating a potential data error.",
+        "message": null,
+        "cited_fields": [
+          "category",
+          "property_name",
+          "occurred_on",
+          "amount_etb",
+          "upper_fence_etb",
+          "check"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "stale_issue",
+        "subject": "Leaking pipe - Cedar Site-Complex 1 Building 1",
+        "priority": 0.5,
+        "reason": "The maintenance issue for the leaking pipe has gone without an update for 361 days and remains open for 380 days, which exceeds the 30-day threshold requiring attention.",
+        "message": null,
+        "cited_fields": [
+          "title",
+          "opened_on",
+          "last_update_on",
+          "days_since_update",
+          "days_open"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "stale_issue",
+        "subject": "Power outage - Room 0101",
+        "priority": 0.5,
+        "reason": "The maintenance issue titled 'Power outage' in Room 0101 has gone 196 days without an update and is still open for 206 days, requiring immediate attention.",
+        "message": null,
+        "cited_fields": [
+          "title",
+          "property_name",
+          "days_since_update",
+          "days_open"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "stale_issue",
+        "subject": "Leaking pipe - Room 0104",
+        "priority": 0.5,
+        "reason": "The maintenance issue for the leaking pipe in Room 0104 has gone without an update for 215 days and remains open for 226 days, which exceeds the 30-day threshold requiring attention.",
+        "message": null,
+        "cited_fields": [
+          "title",
+          "property_name",
+          "days_since_update",
+          "days_open"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "stale_issue",
+        "subject": "Damaged door lock - Room 0105",
+        "priority": 0.5,
+        "reason": "The maintenance issue for the damaged door lock in Room 0105 has gone without an update for 128 days and remains open for 131 days, which exceeds the 30-day threshold requiring attention.",
+        "message": null,
+        "cited_fields": [
+          "title",
+          "property_name",
+          "days_since_update",
+          "days_open"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      },
+      {
+        "type": "stale_issue",
+        "subject": "Paint peeling - Room 0106",
+        "priority": 0.5,
+        "reason": "The maintenance issue for peeling paint in Room 0106 has gone without an update for 422 days and remains open for 450 days, which significantly exceeds the 30-day threshold.",
+        "message": null,
+        "cited_fields": [
+          "title",
+          "property_name",
+          "days_since_update",
+          "days_open"
+        ],
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": [],
+        "source": "llm"
+      }
+    ]
+  },
+  "seconds": 190.8
+}

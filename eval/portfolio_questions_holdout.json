@@ -1,0 +1,12 @@
+[
+  {"id": "h01", "question": "How many leases are paid every 6 months?", "gold_sql": "SELECT count(*) FROM ai.leases WHERE payment_cycle_months = 6"},
+  {"id": "h02", "question": "What was the total amount of Utilities expenses in 2025?", "gold_sql": "SELECT sum(amount) FROM ai.expenses WHERE category = 'Utilities' AND occurred_on >= '2025-01-01' AND occurred_on < '2026-01-01'"},
+  {"id": "h03", "question": "How many rent periods are partially paid?", "gold_sql": "SELECT count(*) FROM ai.rent_charges WHERE payment_status = 'partial'"},
+  {"id": "h04", "question": "Which tenant made the single largest payment, and how much was it?", "gold_sql": "SELECT tenant_name, amount FROM ai.payments ORDER BY amount DESC LIMIT 1"},
+  {"id": "h05", "question": "How many occupied rooms are there in each city?", "gold_sql": "SELECT city, count(*) FROM ai.units WHERE is_occupied GROUP BY city"},
+  {"id": "h06", "question": "What is the average listed monthly rent of a room?", "gold_sql": "SELECT round(avg(listing_rent_monthly), 2) FROM ai.units"},
+  {"id": "h07", "question": "How many issues were opened in 2026?", "gold_sql": "SELECT count(*) FROM ai.issues WHERE opened_on >= '2026-01-01' AND opened_on < '2027-01-01'"},
+  {"id": "h08", "question": "How much rent was collected in the third quarter of 2026?", "gold_sql": "SELECT sum(amount) FROM ai.payments WHERE paid_on >= '2026-07-01' AND paid_on < '2026-10-01'"},
+  {"id": "h09", "question": "List the floors of my buildings, with the building each one belongs to.", "gold_sql": "SELECT property_name, parent_name FROM ai.properties WHERE property_level = 'floor'"},
+  {"id": "h10", "question": "What is the largest overdue balance on a single rent period, and which tenant owes it?", "gold_sql": "SELECT tenant_name, balance FROM ai.rent_charges WHERE is_overdue ORDER BY balance DESC LIMIT 1"}
+]

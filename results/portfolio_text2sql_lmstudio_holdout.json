@@ -1,0 +1,257 @@
+{
+  "llm": "lmstudio:qwen/qwen3.5-9b",
+  "landlord": "A (synthetic)",
+  "question_file": "portfolio_questions_holdout.json",
+  "questions": 10,
+  "styles": {
+    "zero_shot": {
+      "execution_accuracy": 0.4,
+      "correct": 4,
+      "failure_reasons": {
+        "wrong result": 3,
+        "SQL error: other": 2,
+        "SQL error: grouping/aggregate": 1
+      },
+      "guard_rewrites_applied": 0,
+      "answers_with_all_numbers_grounded": null,
+      "median_llm_seconds_per_sql": 1.12,
+      "total_seconds": 14.3,
+      "details": [
+        {
+          "id": "h01",
+          "question": "How many leases are paid every 6 months?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT COUNT(*) FROM ai.leases WHERE payment_cycle_months = 6",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h02",
+          "question": "What was the total amount of Utilities expenses in 2025?",
+          "correct": false,
+          "failure": "SQL error: other",
+          "detail": "function year(date) does not exist",
+          "sql": "SELECT SUM(amount) AS total_utilities_expenses FROM ai.expenses WHERE category = 'Utilities' AND YEAR(occurred_on) = 2025",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h03",
+          "question": "How many rent periods are partially paid?",
+          "correct": false,
+          "failure": "wrong result",
+          "detail": "values differ",
+          "sql": "SELECT COUNT(*) FROM ai.rent_charges WHERE amount_due > 0 AND amount_paid > 0",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h04",
+          "question": "Which tenant made the single largest payment, and how much was it?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT tenant_name, MAX(amount) AS largest_payment\nFROM ai.payments\nGROUP BY tenant_name\nORDER BY largest_payment DESC\nLIMIT 1",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h05",
+          "question": "How many occupied rooms are there in each city?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT u.city, COUNT(*) AS occupied_rooms FROM ai.units u WHERE u.is_occupied = true GROUP BY u.city",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h06",
+          "question": "What is the average listed monthly rent of a room?",
+          "correct": false,
+          "failure": "wrong result",
+          "detail": "values differ",
+          "sql": "SELECT AVG(listing_rent_monthly) AS avg_room_rent FROM ai.units WHERE unit_name LIKE '%room%'",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h07",
+          "question": "How many issues were opened in 2026?",
+          "correct": false,
+          "failure": "SQL error: other",
+          "detail": "function year(date) does not exist",
+          "sql": "SELECT COUNT(*) FROM ai.issues WHERE YEAR(opened_on) = 2026",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h08",
+          "question": "How much rent was collected in the third quarter of 2026?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT SUM(amount) AS total_rent_collected FROM ai.payments WHERE paid_on >= '2026-07-01' AND paid_on < '2026-10-01'",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h09",
+          "question": "List the floors of my buildings, with the building each one belongs to.",
+          "correct": false,
+          "failure": "wrong result",
+          "detail": "row count 979 != 234",
+          "sql": "SELECT DISTINCT u.floor_name AS floor, p.property_name AS building FROM ai.units u JOIN ai.properties p ON u.top_level_property_name = p.top_level_property_name AND u.city = p.city ORDER BY p.property_name, u.floor_name",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h10",
+          "question": "What is the largest overdue balance on a single rent period, and which tenant owes it?",
+          "correct": false,
+          "failure": "SQL error: grouping/aggregate",
+          "detail": "column \"rent_charges.tenant_name\" must appear in the GROUP BY clause or be used in an aggregate function",
+          "sql": "SELECT MAX(amount_due) AS largest_overdue_balance, tenant_name FROM ai.rent_charges WHERE is_overdue = true",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        }
+      ]
+    },
+    "schema_examples": {
+      "execution_accuracy": 0.8,
+      "correct": 8,
+      "failure_reasons": {
+        "SQL error: hallucinated column": 1,
+        "wrong result": 1
+      },
+      "guard_rewrites_applied": 0,
+      "answers_with_all_numbers_grounded": 1.0,
+      "median_llm_seconds_per_sql": 1.53,
+      "total_seconds": 25.5,
+      "details": [
+        {
+          "id": "h01",
+          "question": "How many leases are paid every 6 months?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT count(DISTINCT lease_id) AS lease_count FROM ai.leases WHERE payment_cycle_months = 6",
+          "rewrites": [],
+          "answer": "There is 1 lease that is paid every 6 months.",
+          "answer_numbers_grounded": true
+        },
+        {
+          "id": "h02",
+          "question": "What was the total amount of Utilities expenses in 2025?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT sum(amount) FROM ai.expenses WHERE category = 'Utilities' AND occurred_on >= date_trunc('year', ai.today()) - interval '1 year' AND occurred_on < date_trunc('year', ai.today())",
+          "rewrites": [],
+          "answer": "The total amount of Utilities expenses in 2025 was 2,937,450 ETB.",
+          "answer_numbers_grounded": true
+        },
+        {
+          "id": "h03",
+          "question": "How many rent periods are partially paid?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT count(*) FROM ai.rent_charges WHERE payment_status = 'partial'",
+          "rewrites": [],
+          "answer": "There are 48 partially paid rent periods.",
+          "answer_numbers_grounded": true
+        },
+        {
+          "id": "h04",
+          "question": "Which tenant made the single largest payment, and how much was it?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT tenant_name, amount AS largest_payment_amount FROM ai.payments ORDER BY amount DESC LIMIT 1",
+          "rewrites": [],
+          "answer": "The single largest payment was made by Samuel Hailu for an amount of 333,000 ETB.",
+          "answer_numbers_grounded": true
+        },
+        {
+          "id": "h05",
+          "question": "How many occupied rooms are there in each city?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT city, count(DISTINCT unit_id) AS occupied_rooms FROM ai.units WHERE is_occupied GROUP BY city ORDER BY occupied_rooms DESC",
+          "rewrites": [],
+          "answer": "There are occupied rooms in eight cities: Addis Ababa (212), Mekelle (95), Bishoftu (95), Hawassa (64), Arba Minch (62), Adama (50), Dire Dawa (48), and Bahir Dar (28).",
+          "answer_numbers_grounded": true
+        },
+        {
+          "id": "h06",
+          "question": "What is the average listed monthly rent of a room?",
+          "correct": false,
+          "failure": "SQL error: hallucinated column",
+          "detail": "column \"property_level\" does not exist",
+          "sql": "SELECT avg(listing_rent_monthly) AS avg_rent FROM ai.units WHERE property_level = 'room'",
+          "rewrites": [],
+          "answer": null,
+          "answer_numbers_grounded": null
+        },
+        {
+          "id": "h07",
+          "question": "How many issues were opened in 2026?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT count(*) FROM ai.issues WHERE opened_on >= date_trunc('year', ai.today()) AND opened_on < date_trunc('year', ai.today()) + interval '1 year'",
+          "rewrites": [],
+          "answer": "There was 1 issue opened in 2026.",
+          "answer_numbers_grounded": true
+        },
+        {
+          "id": "h08",
+          "question": "How much rent was collected in the third quarter of 2026?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT sum(amount) AS total_collected FROM ai.payments WHERE paid_on >= date_trunc('quarter', ai.today()) - interval '3 months' AND paid_on < date_trunc('quarter', ai.today())",
+          "rewrites": [],
+          "answer": "Rent collected in the third quarter of 2026 was 18,188,300 ETB.",
+          "answer_numbers_grounded": true
+        },
+        {
+          "id": "h09",
+          "question": "List the floors of my buildings, with the building each one belongs to.",
+          "correct": false,
+          "failure": "wrong result",
+          "detail": "row count 5000 != 234",
+          "sql": "SELECT u.floor_name, p.top_level_property_name FROM ai.units u JOIN ai.properties p ON u.top_level_property_name = p.top_level_property_name AND p.property_level = 'floor' ORDER BY p.top_level_property_name, u.floor_name",
+          "rewrites": [],
+          "answer": "The data shows two floors, Floor 1 and Floor 2, both belonging to Acacia Root-Building 8 Building. The result contains 5,000 rows in total but is truncated, so only the first few entries are displayed here.",
+          "answer_numbers_grounded": true
+        },
+        {
+          "id": "h10",
+          "question": "What is the largest overdue balance on a single rent period, and which tenant owes it?",
+          "correct": true,
+          "failure": null,
+          "detail": "match",
+          "sql": "SELECT MAX(balance) AS largest_overdue_balance, tenant_name FROM ai.rent_charges WHERE is_overdue = true GROUP BY tenant_name ORDER BY largest_overdue_balance DESC LIMIT 1",
+          "rewrites": [],
+          "answer": "The largest overdue balance is 173,700 ETB, owed by tenant Rahel Bekele.",
+          "answer_numbers_grounded": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg17
+    container_name: pms-ai-lab-db
+    # Parallel HNSW index builds use shared memory; Docker's 64 MB default is too small.
+    shm_size: 1gb
+    environment:
+      POSTGRES_USER: lab_admin
+      POSTGRES_PASSWORD: lab_admin_local_only
+      POSTGRES_DB: pmsai
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    command: ["postgres", "-c", "shared_buffers=512MB", "-c", "maintenance_work_mem=512MB", "-c", "work_mem=32MB"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab_admin -d pmsai"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

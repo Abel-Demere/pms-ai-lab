@@ -1,0 +1,25 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "listings": 10612,
+  "dimensions": 384,
+  "embed_seconds_cpu": 273.4,
+  "hnsw_build_seconds": 2.07,
+  "hnsw_params": {
+    "m": 16,
+    "ef_construction": 64
+  },
+  "hnsw_vs_exact": {
+    "ef_search_40": {
+      "recall_at_10_vs_exact": 0.9915,
+      "median_ms": 3.06,
+      "p95_ms": 3.92
+    },
+    "ef_search_100": {
+      "recall_at_10_vs_exact": 0.9965,
+      "median_ms": 3.65,
+      "p95_ms": 4.91
+    },
+    "plan_uses_hnsw": true
+  },
+  "total_seconds": 5.7
+}

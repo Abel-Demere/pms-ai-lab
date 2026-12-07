@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmsai"
+version = "0.1.0"
+description = "Listing recommender, Ask-your-portfolio text-to-SQL and landlord next-best-actions on PostgreSQL + pgvector"
+requires-python = ">=3.11"
+dependencies = [
+  "psycopg[binary]>=3.2",
+  "pgvector>=0.3",
+  "numpy",
+  "pandas",
+  "scipy",
+  "pyarrow",
+  "scikit-learn",
+  "sentence-transformers>=3",
+  "implicit>=0.7",
+  "sqlglot>=25",
+  "openai>=1.40",
+  "python-dotenv",
+  "requests",
+  "streamlit>=1.38",
+  "altair",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

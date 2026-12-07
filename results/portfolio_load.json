@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-07",
+  "counts": {
+    "landlord": 3,
+    "property": 2943,
+    "property_path": 8969,
+    "property_owner": 5413,
+    "tenant": 1350,
+    "lease": 1350,
+    "payer_profile": 1350,
+    "rent_charge": 19509,
+    "payment": 9690,
+    "payment_allocation": 10939,
+    "expense": 5886,
+    "issue": 2943,
+    "planted_anomaly": 132
+  },
+  "behaviour_layer": {
+    "leases_shortened_to_end_within_90_days": 88,
+    "receipts_not_yet_arrived": 95
+  },
+  "planted_anomalies": 132,
+  "seconds": 4.1
+}

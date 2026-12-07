@@ -1,0 +1,556 @@
+{
+  "llm": "lmstudio:qwen/qwen3.5-9b",
+  "queries": 20,
+  "filter_field_accuracy": {
+    "neighbourhood": 0.95,
+    "room_type": 0.85,
+    "max_price_eur": 1.0,
+    "min_price_eur": 1.0,
+    "min_guests": 0.95,
+    "min_bedrooms": 0.9,
+    "amenities": 0.9
+  },
+  "queries_with_all_filters_correct": 0.7,
+  "results_meeting_gold_constraints": 0.924,
+  "results_returned": 184,
+  "explanations_fully_grounded": 1.0,
+  "median_seconds_per_query": 16.07,
+  "details": [
+    {
+      "query": "Quiet entire apartment in De Pijp for 2 people under 200 euros a night",
+      "parsed": {
+        "neighbourhood": "De Pijp - Rivierenbuurt",
+        "room_type": "Entire home/apt",
+        "max_price_eur": 200.0,
+        "min_price_eur": null,
+        "min_guests": 2,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "Quiet entire apartment"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 70.61,
+      "top3": [
+        "Quietness and the city life",
+        "Cosy Apartment in Amsterdam",
+        "Bohemian apartment in de Pijp"
+      ],
+      "sample_explanation": "This entire apartment in De Pijp sleeps 2 and costs €188.14 per night."
+    },
+    {
+      "query": "private room near the centre west, wifi, max 120 per night",
+      "parsed": {
+        "neighbourhood": "Centrum-West",
+        "room_type": "Private room",
+        "max_price_eur": 120.0,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [
+          "wifi"
+        ],
+        "semantic_query": "private room near the centre west"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 21.81,
+      "top3": [
+        "4-person private room with shared bathroom",
+        "Spui's the Limit",
+        "Centre Ams - Welcome to your Home away from Home"
+      ],
+      "sample_explanation": "This private room in Centrum-West offers Wifi for €96.18 per night."
+    },
+    {
+      "query": "Family home for 6 with at least 3 bedrooms and a washer",
+      "parsed": {
+        "neighbourhood": null,
+        "room_type": "Entire home/apt",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": 6,
+        "min_bedrooms": 3,
+        "amenities": [
+          "washer"
+        ],
+        "semantic_query": "Family home suitable for 6 people with at least 3 bedrooms and a washer"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 21.43,
+      "top3": [
+        "Familyhouse (families only) jacuzzi Amsterdam!",
+        "Spacious family house with garden",
+        "Beautiful 3 floor family house with garden (4bdr)"
+      ],
+      "sample_explanation": "This Noord-Oost home sleeps 6, has 5 bedrooms, and includes a washer."
+    },
+    {
+      "query": "Canal view flat in Centrum-Oost for a romantic weekend",
+      "parsed": {
+        "neighbourhood": "Centrum-Oost",
+        "room_type": null,
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": 2,
+        "min_bedrooms": 1,
+        "amenities": [],
+        "semantic_query": "romantic canal view flat"
+      },
+      "wrong_fields": [
+        "room_type",
+        "min_bedrooms",
+        "amenities"
+      ],
+      "results": 10,
+      "results_meeting_gold_constraints": 8,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 16.07,
+      "top3": [
+        "Historic 18th Century Penthouse canal view",
+        "Unique canal view stylish apartment",
+        "Canal view home in the heart of Amsterdam"
+      ],
+      "sample_explanation": "This historic 18th-century penthouse offers a scenic canal view in Centrum-Oost, perfect for a romantic stay."
+    },
+    {
+      "query": "cheap private room under 80 euros",
+      "parsed": {
+        "neighbourhood": null,
+        "room_type": "Private room",
+        "max_price_eur": 80.0,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "cheap private room"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 15.53,
+      "top3": [
+        "Super Room",
+        "Room Michelle in family apartment no party",
+        "Room Charlotte in family apartment no party"
+      ],
+      "sample_explanation": "This cheerful private room costs 57.34 EUR per night and sleeps one person."
+    },
+    {
+      "query": "Work trip: place with a dedicated workspace and fast wifi in Zuid",
+      "parsed": {
+        "neighbourhood": "Zuid",
+        "room_type": null,
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": 1,
+        "min_bedrooms": null,
+        "amenities": [
+          "workspace",
+          "wifi"
+        ],
+        "semantic_query": "Work trip accommodation with dedicated workspace and fast wifi in Zuid"
+      },
+      "wrong_fields": [
+        "min_guests"
+      ],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [
+        "Ignored out-of-range bedrooms 0"
+      ],
+      "seconds": 15.39,
+      "top3": [
+        "amazing room super fast wifi",
+        "Spacious and light apartment with roof terrace",
+        "Charming quite room with fast Wifi"
+      ],
+      "sample_explanation": "This private room in Zuid features a dedicated workspace and fast wifi for your work trip."
+    },
+    {
+      "query": "We are 4 friends looking for an entire place in Westerpark under 300",
+      "parsed": {
+        "neighbourhood": "Westerpark",
+        "room_type": "Entire home/apt",
+        "max_price_eur": 300.0,
+        "min_price_eur": null,
+        "min_guests": 4,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "entire place for 4 friends in Westerpark"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 17.73,
+      "top3": [
+        "Westerpark Guesthouse",
+        "B&B Westerpark",
+        "Cute place in popular Westerpark (420 friendly)"
+      ],
+      "sample_explanation": "This entire home in Westerpark sleeps 4 but costs 234 EUR per night, exceeding your budget."
+    },
+    {
+      "query": "Dog friendly apartment with pets allowed in Oud-Oost",
+      "parsed": {
+        "neighbourhood": "Oud-Oost",
+        "room_type": "Entire home/apt",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [
+          "pets allowed"
+        ],
+        "semantic_query": "Dog friendly apartment in Oud-Oost"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 16.07,
+      "top3": [
+        "Quiet and central apartment",
+        "Beautiful one bedroom apartment!",
+        "Comfortable and cozy apartment"
+      ],
+      "sample_explanation": "This quiet Oud-Oost apartment allows pets and features a comfy lounge with a hammock on the balcony."
+    },
+    {
+      "query": "houseboat on the water",
+      "parsed": {
+        "neighbourhood": null,
+        "room_type": "Entire home/apt",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "houseboat on the water"
+      },
+      "wrong_fields": [
+        "room_type"
+      ],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 16.8,
+      "top3": [
+        "Authentic houseboat city center",
+        "Great Houseboat in Amsterdam Centrum",
+        "New houseboat center amsterdam \"Saiter\""
+      ],
+      "sample_explanation": "Experience a unique getaway aboard this beautifully renovated houseboat just a 10-minute stroll from a picturesque canal in Amsterdam."
+    },
+    {
+      "query": "Apartment with free parking in Noord for 3 people",
+      "parsed": {
+        "neighbourhood": "Noord-West",
+        "room_type": "Entire home/apt",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": 3,
+        "min_bedrooms": null,
+        "amenities": [
+          "parking"
+        ],
+        "semantic_query": "Apartment with free parking in Noord for 3 people"
+      },
+      "wrong_fields": [
+        "neighbourhood"
+      ],
+      "results": 10,
+      "results_meeting_gold_constraints": 0,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 16.81,
+      "top3": [
+        "3 bedroom family house - garden - free parking",
+        "Family home with garden and private parking",
+        "3BDR with stunning terrace and free parking"
+      ],
+      "sample_explanation": "This entire home in Noord-West sleeps 4 people and includes free parking on premises."
+    },
+    {
+      "query": "two bedroom apartment in De Baarsjes with a balcony",
+      "parsed": {
+        "neighbourhood": "De Baarsjes - Oud-West",
+        "room_type": "Entire home/apt",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": 2,
+        "amenities": [
+          "balcony"
+        ],
+        "semantic_query": "two bedroom apartment with balcony in De Baarsjes"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 16.45,
+      "top3": [
+        "Spacious, 2-floor apartment in hip Baarsjes",
+        "Two layer apartment (118m2) with roof terrace",
+        "Beautiful and spacious apartment"
+      ],
+      "sample_explanation": "This listing offers an entire home in De Baarsjes with a patio or balcony, though it has 3 bedrooms instead of 2."
+    },
+    {
+      "query": "hotel room in the city centre west",
+      "parsed": {
+        "neighbourhood": "Centrum-West",
+        "room_type": "Hotel room",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "hotel room in the city centre west"
+      },
+      "wrong_fields": [],
+      "results": 3,
+      "results_meeting_gold_constraints": 3,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 6.32,
+      "top3": [
+        "City Centre Boutique Deluxe Room in Monument",
+        "Luxurious Suite with Canal View in Heart of City",
+        "Davids B&B — Cannabis Friendly in top location"
+      ],
+      "sample_explanation": "This hotel room is located in the Centrum-West neighbourhood, offering a deluxe stay near major city sights."
+    },
+    {
+      "query": "Modern studio near Zuidas business district for one person, below 150 EUR",
+      "parsed": {
+        "neighbourhood": "Buitenveldert - Zuidas",
+        "room_type": "Entire home/apt",
+        "max_price_eur": 150.0,
+        "min_price_eur": null,
+        "min_guests": 1,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "Modern studio apartment near Zuidas business district for one person"
+      },
+      "wrong_fields": [],
+      "results": 1,
+      "results_meeting_gold_constraints": 1,
+      "ungrounded": [],
+      "warnings": [
+        "Ignored out-of-range bedrooms 0"
+      ],
+      "seconds": 5.06,
+      "top3": [
+        "studio next to RAI"
+      ],
+      "sample_explanation": "This studio in the Zuidas area sleeps one person and costs 72.5 EUR per night."
+    },
+    {
+      "query": "air conditioned apartment for a summer stay",
+      "parsed": {
+        "neighbourhood": null,
+        "room_type": "Entire home/apt",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [
+          "air conditioning"
+        ],
+        "semantic_query": "Air conditioned apartment for a summer stay"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 13.88,
+      "top3": [
+        "Luxury apartment with great rooftop city views",
+        "Simply Lovely Stylish Luxurious Balcony Airco Apt",
+        "Cozy apartment with roof terrace close to Jordaan"
+      ],
+      "sample_explanation": "This bright entire home features air conditioning to keep you cool during your summer stay."
+    },
+    {
+      "query": "a place in IJburg close to the beach for a family of five",
+      "parsed": {
+        "neighbourhood": "IJburg - Zeeburgereiland",
+        "room_type": null,
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": 5,
+        "min_bedrooms": 2,
+        "amenities": [],
+        "semantic_query": "family-friendly place close to the beach"
+      },
+      "wrong_fields": [
+        "room_type",
+        "min_bedrooms"
+      ],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 14.34,
+      "top3": [
+        "Family House Amsterdam IJburg",
+        "Big family house - child friendly",
+        "Familie huis W/Airco aan water Amsterdam W/Parking"
+      ],
+      "sample_explanation": "This family house in IJburg borders water where you can swim and is suitable for families with children."
+    },
+    {
+      "query": "shared room, budget backpacker",
+      "parsed": {
+        "neighbourhood": null,
+        "room_type": "Shared room",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "shared room for backpacker"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 15.96,
+      "top3": [
+        "The Elephant Hostel - Ladies Only Dorm 12 Beds",
+        "The Elephant Hostel - Ladies Only Dorm 9 Beds",
+        "The Elephant Hostel - Mixed Dorm 6 Beds"
+      ],
+      "sample_explanation": "This female-only shared room offers a welcoming vibe with amenities like lockers and fast Wi-Fi."
+    },
+    {
+      "query": "apartment with an elevator for elderly parents, 2 guests, Oostelijk Havengebied",
+      "parsed": {
+        "neighbourhood": "Oostelijk Havengebied - Indische Buurt",
+        "room_type": "Entire home/apt",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": 2,
+        "min_bedrooms": null,
+        "amenities": [
+          "elevator"
+        ],
+        "semantic_query": "accessible apartment for elderly parents"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 15.35,
+      "top3": [
+        "Numa | Accessible 1 Bedroom Apartment w/ Sofa Bed",
+        "Modern 1-bedroom apartment in Amsterdam Oost",
+        "Ruim en modern appartement in gezellig A'dam Oost!"
+      ],
+      "sample_explanation": "This accessible 1-bedroom apartment with an elevator sleeps up to six people and features a modern bathroom with an accessible shower."
+    },
+    {
+      "query": "bright loft with a bathtub",
+      "parsed": {
+        "neighbourhood": null,
+        "room_type": "Entire home/apt",
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [
+          "balcony"
+        ],
+        "semantic_query": "bright loft with a bathtub"
+      },
+      "wrong_fields": [
+        "amenities"
+      ],
+      "results": 10,
+      "results_meeting_gold_constraints": 8,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 7.4,
+      "top3": [
+        "Bright Top Floor Loft on the Corner of 2 Canals",
+        "Family Loft overlooking canals",
+        "Beautiful loft 145m with lot's of light (Noord)"
+      ],
+      "sample_explanation": "This bright top-floor loft is situated on a quiet corner of two canals."
+    },
+    {
+      "query": "between 100 and 180 euros, entire home in Bos en Lommer",
+      "parsed": {
+        "neighbourhood": "Bos en Lommer",
+        "room_type": "Entire home/apt",
+        "max_price_eur": 180.0,
+        "min_price_eur": 100.0,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "entire home in Bos en Lommer"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 18.43,
+      "top3": [
+        "King Size Bed one bedroom studio",
+        "Cozy studio apartment near Erasmus park",
+        "Apartment in Amsterdam"
+      ],
+      "sample_explanation": "This entire home in Bos en Lommer costs 171.2 EUR per night, which exceeds the maximum budget of 180 EUR."
+    },
+    {
+      "query": "green and quiet area away from tourists, near a park",
+      "parsed": {
+        "neighbourhood": null,
+        "room_type": null,
+        "max_price_eur": null,
+        "min_price_eur": null,
+        "min_guests": null,
+        "min_bedrooms": null,
+        "amenities": [],
+        "semantic_query": "green and quiet area away from tourists, near a park"
+      },
+      "wrong_fields": [],
+      "results": 10,
+      "results_meeting_gold_constraints": 10,
+      "ungrounded": [],
+      "warnings": [],
+      "seconds": 15.83,
+      "top3": [
+        "Room in green",
+        "Green Terrace Studio",
+        "Private 65m2 apartment at park"
+      ],
+      "sample_explanation": "This room is surrounded by parks and greenery in Watergraafsmeer, offering a quiet stay away from tourist crowds."
+    }
+  ]
+}
