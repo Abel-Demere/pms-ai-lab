@@ -16,6 +16,29 @@ Ollama and OpenAI are drop-in alternatives through the same OpenAI-compatible AP
 The measured results, including those that came out against my models, are below.
 [`INTERVIEW_NOTES.md`](INTERVIEW_NOTES.md) explains every concept in plain language.
 
+This is a prototype of the AI layer planned for [BaleBeyt](https://www.balebeyt.com/), my
+property-management app: Parts B and C use BaleBeyt's data model and its own test-data generator.
+The plan is for the app to call these features through an API, which is not built yet.
+
+## Screenshots
+
+All portfolio data shown is synthetic; names are generated.
+
+**Listings:** the LLM turns a request into checked filters, pgvector does a filtered semantic
+search, and each explanation uses only that listing's data.
+
+![Listings tab: extracted filters and ranked De Pijp listings with grounded explanations](docs/screenshots/listings.png)
+
+**Ask your portfolio:** a question becomes guarded SQL over the read-only views; the answer, the
+SQL, the rows and a chart are shown.
+
+![Ask your portfolio tab: rent collected per month in 2026 with the SQL used, the result table and a line chart](docs/screenshots/ask_portfolio.png)
+
+**Recommendations:** ranked actions with their facts; the LLM reason cites only real fields, and the
+draft message is editable and never sent.
+
+![Recommendations tab: ranked overdue-rent actions, the facts for one, and a grounded reason and draft message](docs/screenshots/recommendations.png)
+
 ---
 
 ## Architecture
@@ -311,4 +334,5 @@ sql/listings, sql/portfolio/  schema, ai.* views, roles and row-level security
 eval/                         labelled search queries, 45 + 10 PMS questions with gold SQL, adversarial set
 results/                      measured outputs (JSON/Markdown) quoted above
 tests/                        SQL guard unit tests and database security integration tests
+docs/screenshots/             demo screenshots used in this README
 ```
