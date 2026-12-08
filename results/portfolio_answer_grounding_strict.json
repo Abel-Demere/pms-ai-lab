@@ -1,0 +1,928 @@
+{
+  "llm": "lmstudio:qwen/qwen3.5-9b",
+  "style": "schema_examples",
+  "runs": {
+    "v1": {
+      "summary": {
+        "answers": 42,
+        "saved_lenient_check": 0.548,
+        "saved_strict_check": 0.881
+      },
+      "details": [
+        {
+          "id": "q01",
+          "question": "How many active leases do I have?",
+          "saved_answer": "You currently have 500 active leases.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q02",
+          "question": "How many tenants are currently overdue on rent?",
+          "saved_answer": "There are currently 120 tenants who are overdue on rent.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q03",
+          "question": "What is the total overdue rent balance?",
+          "saved_answer": "The total overdue rent balance is 7,172,600 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q04",
+          "question": "List the 5 tenants with the largest overdue balance and how much each owes.",
+          "saved_answer": "The five tenants with the largest overdue balances are Hana Fikadu (ETB 356,300), Rahel Bekele (ETB 347,400), Abel Kebede (ETB 340,000), Michael Abebe (ETB 325,800), and Hana Getachew (ETB 279,600).",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q05",
+          "question": "Which active leases end in the next 30 days? Show tenant and end date.",
+          "saved_answer": "The following active leases end within the next 30 days: Nahom Tesfaye, Henok Tesfaye, Michael Demere (2026-12-14), Tigist Mekonnen, Bereket Alemu (2026-12-15), Tesfaye Yilma, Bereket Abebe, Solomon Kebede, Bereket Mekonnen (2026-12-16), Hana Tefera (2026-12-24), Rahel Mekonnen (2026-12-25), Sara Abebe (2026-12-29), and Bereket Tesfaye, Tesfaye Assefa (2027-01-04).",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q06",
+          "question": "How many active leases end within the next 60 days?",
+          "saved_answer": "There are 29 active leases ending within the next 60 days across 20 properties.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": [
+            "29"
+          ]
+        },
+        {
+          "id": "q07",
+          "question": "What is my room occupancy rate as a percentage?",
+          "saved_answer": "Your room occupancy rate is 49%.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q08",
+          "question": "How many rooms are vacant right now?",
+          "saved_answer": "There are currently 671 vacant rooms.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q09",
+          "question": "Which vacant rooms have been empty for more than 90 days?",
+          "saved_answer": "There are 284 vacant rooms that have been empty for more than 90 days. The list includes units such as Room 0103 in Addis Ababa (vacant for 1,116 days) and Room 0303 in Addis Ababa (vacant for 1,113 days).",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q10",
+          "question": "How much rent did I collect in November 2026?",
+          "saved_answer": "You collected 6,949,800 ETB in rent for November 2026.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q11",
+          "question": "Show rent collected per month in 2026.",
+          "saved_answer": "Rent collected per month in 2026 ranges from 4,193,350 ETB in November to 13,563,150 ETB in June. The monthly totals are: January (5,788,300), February (6,583,300), March (8,161,700), April (6,200,500), May (6,364,300), June (13,563,150), July (5,362,700), August (5,480,950), September (7,344,650), October (4,948,850), November (4,193,350), and December (6,949,800).",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q12",
+          "question": "How much rent was collected per top-level property last month?",
+          "saved_answer": "Last month, rent was collected from 57 top-level properties, with amounts ranging from 24,900 ETB to 727,850 ETB per property. The total number of rows returned is 57, indicating no data truncation occurred.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q13",
+          "question": "What are my total expenses by category this year?",
+          "saved_answer": "Your total expenses by category are: Services (12,250 ETB), Marketing (17,500 ETB), Repairs (138,450 ETB), Utilities (59,600 ETB), and Staff (37,650 ETB).",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": [
+            "138,450",
+            "59,600",
+            "37,650"
+          ]
+        },
+        {
+          "id": "q14",
+          "question": "What is the single largest expense ever recorded, and its category?",
+          "saved_answer": "The single largest expense ever recorded is 200,000 ETB in the Repairs category for the Ground Floor property.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q15",
+          "question": "How many expenses are still open and what is their total amount?",
+          "saved_answer": "There are 1,850 open expenses in total across all properties, with a combined amount of 10,861,000 ETB (summing the individual property totals).",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": [
+            "1,850",
+            "10,861,000"
+          ]
+        },
+        {
+          "id": "q16",
+          "question": "Which top-level property had the highest total expenses in 2026?",
+          "saved_answer": "The top-level property with the highest total expenses in 2026 is Green Valley Site-Complex 2 Site, with 2,341,100 ETB.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q17",
+          "question": "How many maintenance issues are open?",
+          "saved_answer": "There are 942 open maintenance issues.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q18",
+          "question": "How many open issues have been open for more than 180 days?",
+          "saved_answer": "There are 629 open issues that have been open for more than 180 days.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q19",
+          "question": "What is the average monthly rent of my active leases?",
+          "saved_answer": "The average monthly rent across your active leases ranges from 21,500 ETB to 29,950 ETB depending on the property. There are 110 total rows of data representing these properties.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q20",
+          "question": "Which tenant with an active lease pays the highest monthly rent?",
+          "saved_answer": "Ruth Tadesse has the highest monthly rent among tenants with active leases, paying exactly 30,000 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q21",
+          "question": "How many leases are paid quarterly, every 3 months?",
+          "saved_answer": "There are 76 leases paid quarterly across the listed properties.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q22",
+          "question": "Break down my active leases by payment cycle.",
+          "saved_answer": "Your active leases are broken down by payment cycle across Acacia Root-Building 8 Building and Acacia Site-Complex 3 Site, with cycles ranging from 1 to 6 months. The data includes 472 total lease records showing the number of leases per room and property for each cycle.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q23",
+          "question": "How many upcoming leases start within the next 45 days?",
+          "saved_answer": "There are 82 upcoming leases starting within the next 45 days.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q24",
+          "question": "How many leases were ended early?",
+          "saved_answer": "100 leases were ended early.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q25",
+          "question": "What percentage of rent charges due so far this year are fully paid?",
+          "saved_answer": "The data shows that fully paid rent charges range from 0% for some properties to 94.38% for others, with an average percentage of approximately 75%.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q26",
+          "question": "How many payments did I receive in the last 30 days, and what was the total?",
+          "saved_answer": "You received 202 payments totaling 5,438,600 ETB in the last 30 days.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q29",
+          "question": "Which city has the most rooms?",
+          "saved_answer": "Addis Ababa has the most rooms with a total of 542.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q30",
+          "question": "What is the total listed monthly rent of my vacant rooms?",
+          "saved_answer": "The total listed monthly rent for your vacant rooms is 11,248,800 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q31",
+          "question": "How much rent is due in December 2026 in total?",
+          "saved_answer": "The query result contains no data for the total rent due in December 2026.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q32",
+          "question": "How much of the rent due this month is still unpaid?",
+          "saved_answer": "The total unpaid rent across all properties is ETB 13,676,050.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": [
+            "13,676,050"
+          ]
+        },
+        {
+          "id": "q33",
+          "question": "What are the top 3 top-level properties by rent collected in 2026?",
+          "saved_answer": "The top 3 properties by rent collected in 2026 are Acacia Site-Complex 3 Site (ETB 14,677,900), Green Valley Site-Complex 2 Site (ETB 10,308,200), and Cedar Site-Complex 1 Site (ETB 8,077,500).",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q34",
+          "question": "On average, how many days overdue are my overdue rent charges?",
+          "saved_answer": "On average, your overdue rent charges are approximately 92 days past due.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q35",
+          "question": "How many of my tenants are businesses?",
+          "saved_answer": "You have 160 tenants who are businesses.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q36",
+          "question": "How many tenants have an email address on file?",
+          "saved_answer": "There are 328 tenants with an email address on file.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q37",
+          "question": "What is the average amount of a Repairs expense?",
+          "saved_answer": "The average amount for Repairs expenses is 10,972 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q38",
+          "question": "Which month of 2026 had the highest expenses?",
+          "saved_answer": "August 2026 had the highest expenses with a total of 2,644,850 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q40",
+          "question": "Which leases have two or more overdue rent periods? Show the tenant and the number of overdue periods.",
+          "saved_answer": "The following tenants have two or more overdue rent periods: Abel Kebede (4), Dawit Gebre (4), Hana Fikadu (4), Kalkidan Kassahun (4), Lydia Kassahun (4), Samuel Mekonnen (4), Hana Tadesse (3), Rahel Mekonnen (3), and 29 others with 2 overdue periods each.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": [
+            "29"
+          ]
+        },
+        {
+          "id": "q41",
+          "question": "Show the number of overdue rent periods per top-level property, top 5.",
+          "saved_answer": "The top 5 properties with the most overdue rent periods are Acacia Site-Complex 3 Site (36), Green Valley Site-Complex 2 Site (34), Cedar Site-Complex 1 Site (24), and a tie between Harmony Site-Complex 4 Site and Lakeview Root-Building 11 Building (10 each).",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q42",
+          "question": "Which active lease has been running the longest? Show the tenant and start date.",
+          "saved_answer": "The active lease running the longest belongs to Yonas Bekele, who started on 2025-11-17.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q43",
+          "question": "How many vacant rooms have never been leased?",
+          "saved_answer": "There are 387 vacant rooms that have never been leased.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q44",
+          "question": "How many leases have a custom rent due day?",
+          "saved_answer": "There are 139 leases with a custom rent due day.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": []
+        },
+        {
+          "id": "q45",
+          "question": "What is the average lease term in days for leases that started in 2025?",
+          "saved_answer": "The average lease term for leases starting in 2025 is 731 days across all 24 properties listed.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": []
+        }
+      ]
+    },
+    "v2": {
+      "summary": {
+        "answers": 43,
+        "saved_lenient_check": 0.977,
+        "saved_strict_check": 0.93,
+        "new_prompt_strict_check": 0.977,
+        "new_prompt_readout_fallbacks": 1
+      },
+      "details": [
+        {
+          "id": "q01",
+          "question": "How many active leases do I have?",
+          "saved_answer": "You currently have 500 active leases.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "You currently have 500 active leases.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 3.01
+        },
+        {
+          "id": "q02",
+          "question": "How many tenants are currently overdue on rent?",
+          "saved_answer": "There is currently 1 tenant who is overdue on rent.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [
+            "1"
+          ],
+          "new_answer": "There are 120 tenants currently overdue on rent.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.51
+        },
+        {
+          "id": "q03",
+          "question": "What is the total overdue rent balance?",
+          "saved_answer": "The total overdue rent balance is 7,172,600 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The total overdue rent balance is 7,172,600 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.7
+        },
+        {
+          "id": "q04",
+          "question": "List the 5 tenants with the largest overdue balance and how much each owes.",
+          "saved_answer": "The five tenants with the largest overdue balances are Hana Fikadu (ETB 356,300), Rahel Bekele (ETB 347,400), Abel Kebede (ETB 340,000), Michael Abebe (ETB 325,800), and Hana Getachew (ETB 279,600).",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The five tenants with the largest overdue balances are Hana Fikadu (ETB 356,300), Rahel Bekele (ETB 347,400), Abel Kebede (ETB 340,000), Michael Abebe (ETB 325,800), and Hana Getachew (ETB 279,600).",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.67
+        },
+        {
+          "id": "q05",
+          "question": "Which active leases end in the next 30 days? Show tenant and end date.",
+          "saved_answer": "There are no active leases ending in the next 30 days; all 14 returned leases end between December 2026 and January 2027.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 14 active leases ending in the next 30 days. The first few tenants include Nahom Tesfaye (ending 2026-12-14), Henok Tesfaye (ending 2026-12-14), and Michael Demere (ending 2026-12-14).",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.9
+        },
+        {
+          "id": "q06",
+          "question": "How many active leases end within the next 60 days?",
+          "saved_answer": "There are 35 active leases ending within the next 60 days.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 35 active leases that end within the next 60 days.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.73
+        },
+        {
+          "id": "q07",
+          "question": "What is my room occupancy rate as a percentage?",
+          "saved_answer": "Your room occupancy rate is 49.36%.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "Your room occupancy rate is 49%. The query returned one row with this value.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.67
+        },
+        {
+          "id": "q08",
+          "question": "How many rooms are vacant right now?",
+          "saved_answer": "There are currently 671 vacant rooms.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are currently 671 vacant rooms.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.46
+        },
+        {
+          "id": "q09",
+          "question": "Which vacant rooms have been empty for more than 90 days?",
+          "saved_answer": "There are 284 vacant rooms that have been empty for more than 90 days. The list includes units such as Room 0103 in Addis Ababa (vacant for 1116 days) and Room 0407 in Adama (vacant for 1116 days), among others.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 284 vacant rooms that have been empty for more than 90 days. The list includes units such as Room 0103 and Room 0101 in Addis Ababa, which have been vacant for 1116 days, along with many others across various cities like Mekelle, Adama, and Bahir Dar.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.74
+        },
+        {
+          "id": "q10",
+          "question": "How much rent did I collect in November 2026?",
+          "saved_answer": "You collected 6,949,800 ETB in rent for November 2026.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "You collected 6,949,800 ETB in rent for November 2026.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.93
+        },
+        {
+          "id": "q11",
+          "question": "Show rent collected per month in 2026.",
+          "saved_answer": "Rent collected per month in 2026 ranges from 4,193,350 ETB in November to 13,563,150 ETB in June, with a total of 12 monthly records provided.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "Rent collected per month in 2026 ranges from 4,193,350 ETB in November to 13,563,150 ETB in June. The dataset contains 12 rows covering the entire year.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 1.92
+        },
+        {
+          "id": "q12",
+          "question": "How much rent was collected per top-level property last month?",
+          "saved_answer": "Last month, rent was collected from 57 top-level properties, with amounts ranging from 727,850 ETB for Acacia Site-Complex 3 Site down to 24,900 ETB for Crown Whole-Building 9 Building.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "Last month, rent was collected across 57 top-level properties, with amounts ranging from 727,850 ETB for Acacia Site-Complex 3 Site down to 24,900 ETB for Crown Whole-Building 9 Building.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.09
+        },
+        {
+          "id": "q13",
+          "question": "What are my total expenses by category this year?",
+          "saved_answer": "Your total expenses by category this year are Repairs at 11,130,100 ETB, Utilities at 4,937,450 ETB, Staff at 2,546,250 ETB, Marketing at 2,108,900 ETB, and Services at 1,830,900 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "Your total expenses this year are 11,130,100 ETB for Repairs, 4,937,450 ETB for Utilities, 2,546,250 ETB for Staff, 2,108,900 ETB for Marketing, and 1,830,900 ETB for Services.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.48
+        },
+        {
+          "id": "q14",
+          "question": "What is the single largest expense ever recorded, and its category?",
+          "saved_answer": "The single largest expense recorded is 200,000 ETB in the Repairs category for the Ground Floor property at Green Valley Whole-Site 2 Site.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The single largest expense recorded is 200,000 ETB in the Repairs category for the Green Valley Whole-Site 2 Site property.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 1.09
+        },
+        {
+          "id": "q15",
+          "question": "How many expenses are still open and what is their total amount?",
+          "saved_answer": "There are 1,119 open expenses with a total amount of 12,738,650 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "open_expense_count: 1,119; total_open_amount: 12,738,650.",
+          "new_source": "readout",
+          "new_bad": [
+            "11,190"
+          ],
+          "seconds": 0.93
+        },
+        {
+          "id": "q16",
+          "question": "Which top-level property had the highest total expenses in 2026?",
+          "saved_answer": "The top-level property with the highest total expenses in 2026 is Green Valley Site-Complex 2 Site, with total expenses of 2,341,100 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The top-level property with the highest total expenses in 2026 is Green Valley Site-Complex 2 Site, with total expenses of 2,341,100 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 1.25
+        },
+        {
+          "id": "q17",
+          "question": "How many maintenance issues are open?",
+          "saved_answer": "There are 942 open maintenance issues.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 942 open maintenance issues.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.4
+        },
+        {
+          "id": "q18",
+          "question": "How many open issues have been open for more than 180 days?",
+          "saved_answer": "There are 629 open issues that have been open for more than 180 days.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 629 open issues that have been open for more than 180 days.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.69
+        },
+        {
+          "id": "q19",
+          "question": "What is the average monthly rent of my active leases?",
+          "saved_answer": "The average monthly rent for your active leases is 16,272 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The average monthly rent for your active leases is 16,272 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.64
+        },
+        {
+          "id": "q20",
+          "question": "Which tenant with an active lease pays the highest monthly rent?",
+          "saved_answer": "Ruth Tadesse has the highest monthly rent of 30,000 ETB among tenants with active leases.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The tenant with an active lease who pays the highest monthly rent is Ruth Tadesse, paying exactly 30,000 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.92
+        },
+        {
+          "id": "q21",
+          "question": "How many leases are paid quarterly, every 3 months?",
+          "saved_answer": "There is 1 row in the result showing that 148 leases are paid quarterly.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [
+            "1"
+          ],
+          "new_answer": "There are 148 leases that are paid quarterly.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.44
+        },
+        {
+          "id": "q22",
+          "question": "Break down my active leases by payment cycle.",
+          "saved_answer": "Your active leases are broken down by payment cycle across two properties: Acacia Root-Building 8 Building and Acacia Site-Complex 3 Site. The dataset contains 422 rows in total, listing details such as room numbers, lease counts, and total cycles for each entry.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "Your active leases are broken down by payment cycle across two properties: Acacia Root-Building 8 Building and Acacia Site-Complex 3 Site. The query returned 422 rows in total, showing details for rooms such as Room 0101 (1 cycle) and Room 0208 (11 cycles) within these buildings.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.59
+        },
+        {
+          "id": "q23",
+          "question": "How many upcoming leases start within the next 45 days?",
+          "saved_answer": "There are 61 upcoming leases starting within the next 45 days.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 61 upcoming leases scheduled to start within the next 45 days.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.71
+        },
+        {
+          "id": "q24",
+          "question": "How many leases were ended early?",
+          "saved_answer": "There was 1 lease that was ended early.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [
+            "1"
+          ],
+          "new_answer": "A total of 100 leases were ended early.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.45
+        },
+        {
+          "id": "q26",
+          "question": "How many payments did I receive in the last 30 days, and what was the total?",
+          "saved_answer": "You received 202 payments totaling 5,438,600 ETB in the last 30 days.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "You received 202 payments in the last 30 days with a total amount of 5,438,600 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.99
+        },
+        {
+          "id": "q27",
+          "question": "How many properties do I have at each level (site, building, floor, room)?",
+          "saved_answer": "You have properties at four levels: 87 buildings, 234 floors, 1,325 rooms, and 20 sites.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "You have properties at four levels: 87 buildings, 234 floors, 1,325 rooms, and 20 sites.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.99
+        },
+        {
+          "id": "q28",
+          "question": "How many buildings do I have in Addis Ababa?",
+          "saved_answer": "You have 26 buildings in Addis Ababa.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "You have 26 buildings in Addis Ababa.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.44
+        },
+        {
+          "id": "q29",
+          "question": "Which city has the most rooms?",
+          "saved_answer": "Addis Ababa has the most rooms with a total of 542.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "Addis Ababa has the most rooms, with a total of 542.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.61
+        },
+        {
+          "id": "q30",
+          "question": "What is the total listed monthly rent of my vacant rooms?",
+          "saved_answer": "The total listed monthly rent for your vacant rooms is 11,248,800 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The total listed monthly rent for your vacant rooms is 11,248,800 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.77
+        },
+        {
+          "id": "q31",
+          "question": "How much rent is due in December 2026 in total?",
+          "saved_answer": "The query result contains no data for the total rent due in December 2026.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The query returned no data for the total rent due in December 2026.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.6
+        },
+        {
+          "id": "q32",
+          "question": "How much of the rent due this month is still unpaid?",
+          "saved_answer": "The query result contains no data for unpaid rent. Therefore, there is no information available to determine how much of the rent due this month is still unpaid.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The query returned no data for unpaid rent, so the amount cannot be determined from the provided result.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.65
+        },
+        {
+          "id": "q33",
+          "question": "What are the top 3 top-level properties by rent collected in 2026?",
+          "saved_answer": "The top 3 top-level properties by rent collected in 2026 are Acacia Site-Complex 3 Site (ETB 14,677,900), Green Valley Site-Complex 2 Site (ETB 10,308,200), and Cedar Site-Complex 1 Site (ETB 8,077,500).",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The top three properties by rent collected in 2026 are Acacia Site-Complex 3 Site (ETB 14,677,900), Green Valley Site-Complex 2 Site (ETB 10,308,200), and Cedar Site-Complex 1 Site (ETB 8,077,500).",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.31
+        },
+        {
+          "id": "q34",
+          "question": "On average, how many days overdue are my overdue rent charges?",
+          "saved_answer": "On average, your overdue rent charges are about 92 days past due.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "On average, your overdue rent charges are about 92 days overdue.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.6
+        },
+        {
+          "id": "q35",
+          "question": "How many of my tenants are businesses?",
+          "saved_answer": "You have 160 tenants who are businesses.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "You have 160 tenants who are businesses.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.42
+        },
+        {
+          "id": "q36",
+          "question": "How many tenants have an email address on file?",
+          "saved_answer": "There are 328 tenants with an email address on file.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 328 tenants with an email address on file.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.48
+        },
+        {
+          "id": "q37",
+          "question": "What is the average amount of a Repairs expense?",
+          "saved_answer": "The average amount for a Repairs expense is 10,972 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The average amount for a Repairs expense is 10,972 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.64
+        },
+        {
+          "id": "q38",
+          "question": "Which month of 2026 had the highest expenses?",
+          "saved_answer": "August 2026 had the highest expenses with a total of 2,644,850 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "August 2026 had the highest expenses in 2026, totaling 2,644,850 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.96
+        },
+        {
+          "id": "q40",
+          "question": "Which leases have two or more overdue rent periods? Show the tenant and the number of overdue periods.",
+          "saved_answer": "There are 100 leases with two or more overdue rent periods. The first few tenants listed are Yosef Bekele, Yonas Tefera, and Henok Demere, each with exactly 2 overdue periods.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 100 leases with two or more overdue rent periods. The first few tenants listed are Yosef Bekele, Yonas Tefera, and Henok Demere, each with exactly 2 overdue periods.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.29
+        },
+        {
+          "id": "q41",
+          "question": "Show the number of overdue rent periods per top-level property, top 5.",
+          "saved_answer": "The top 5 properties with the most overdue rent periods are Acacia Site-Complex 3 Site (36), Green Valley Site-Complex 2 Site (34), Cedar Site-Complex 1 Site (24), and two tied at 10: Harmony Site-Complex 4 Site and Lakeview Root-Building 11 Building.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The top 5 properties with the most overdue rent periods are Acacia Site-Complex 3 Site (36), Green Valley Site-Complex 2 Site (34), Cedar Site-Complex 1 Site (24), Harmony Site-Complex 4 Site (10), and Lakeview Root-Building 11 Building (10).",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 2.23
+        },
+        {
+          "id": "q42",
+          "question": "Which active lease has been running the longest? Show the tenant and start date.",
+          "saved_answer": "The active lease running the longest belongs to Yonas Bekele, which started on November 17, 2025.",
+          "saved_lenient_grounded": false,
+          "saved_strict_bad": [],
+          "new_answer": "The active lease that has been running the longest belongs to Yonas Bekele, which started on November 17, 2025.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 1.02
+        },
+        {
+          "id": "q43",
+          "question": "How many vacant rooms have never been leased?",
+          "saved_answer": "There are 387 vacant rooms that have never been leased.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 387 vacant rooms that have never been leased.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.48
+        },
+        {
+          "id": "q44",
+          "question": "How many leases have a custom rent due day?",
+          "saved_answer": "There are 139 leases with a custom rent due day.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 139 leases with a custom rent due day.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.48
+        },
+        {
+          "id": "q45",
+          "question": "What is the average lease term in days for leases that started in 2025?",
+          "saved_answer": "The average lease term for leases starting in 2025 is 731 days across all 24 properties listed.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 24 properties with leases starting in 2025, and each has an average lease term of 731 days.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 1.17
+        }
+      ]
+    },
+    "holdout": {
+      "summary": {
+        "answers": 9,
+        "saved_lenient_check": 1.0,
+        "saved_strict_check": 0.778,
+        "new_prompt_strict_check": 1.0,
+        "new_prompt_readout_fallbacks": 0
+      },
+      "details": [
+        {
+          "id": "h01",
+          "question": "How many leases are paid every 6 months?",
+          "saved_answer": "There is 1 lease that is paid every 6 months.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [
+            "1"
+          ],
+          "new_answer": "There are 148 leases that are paid every 6 months.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.59
+        },
+        {
+          "id": "h02",
+          "question": "What was the total amount of Utilities expenses in 2025?",
+          "saved_answer": "The total amount of Utilities expenses in 2025 was 2,937,450 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The total amount of Utilities expenses in 2025 was 2,937,450 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.81
+        },
+        {
+          "id": "h03",
+          "question": "How many rent periods are partially paid?",
+          "saved_answer": "There are 48 partially paid rent periods.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are 48 partially paid rent periods.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.39
+        },
+        {
+          "id": "h04",
+          "question": "Which tenant made the single largest payment, and how much was it?",
+          "saved_answer": "The single largest payment was made by Samuel Hailu for an amount of 333,000 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The single largest payment was made by Samuel Hailu for an amount of 333,000 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.82
+        },
+        {
+          "id": "h05",
+          "question": "How many occupied rooms are there in each city?",
+          "saved_answer": "There are occupied rooms in eight cities: Addis Ababa (212), Mekelle (95), Bishoftu (95), Hawassa (64), Arba Minch (62), Adama (50), Dire Dawa (48), and Bahir Dar (28).",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "There are occupied rooms in eight cities: Addis Ababa (212), Mekelle (95), Bishoftu (95), Hawassa (64), Arba Minch (62), Adama (50), Dire Dawa (48), and Bahir Dar (28).",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 1.9
+        },
+        {
+          "id": "h07",
+          "question": "How many issues were opened in 2026?",
+          "saved_answer": "There was 1 issue opened in 2026.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [
+            "1"
+          ],
+          "new_answer": "There were 1,050 issues opened in 2026.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.63
+        },
+        {
+          "id": "h08",
+          "question": "How much rent was collected in the third quarter of 2026?",
+          "saved_answer": "Rent collected in the third quarter of 2026 was 18,188,300 ETB.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "Rent collected in the third quarter of 2026 was 18,188,300 ETB.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.85
+        },
+        {
+          "id": "h09",
+          "question": "List the floors of my buildings, with the building each one belongs to.",
+          "saved_answer": "The data shows two floors, Floor 1 and Floor 2, both belonging to Acacia Root-Building 8 Building. The result contains 5,000 rows in total but is truncated, so only the first few entries are displayed here.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The query returned 5,000 rows showing that Acacia Root-Building 8 Building contains Floor 1 and Floor 2. The data is truncated, so only the first few entries are displayed here.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 1.63
+        },
+        {
+          "id": "h10",
+          "question": "What is the largest overdue balance on a single rent period, and which tenant owes it?",
+          "saved_answer": "The largest overdue balance is 173,700 ETB, owed by tenant Rahel Bekele.",
+          "saved_lenient_grounded": true,
+          "saved_strict_bad": [],
+          "new_answer": "The largest overdue balance is 173,700 ETB, owed by tenant Rahel Bekele.",
+          "new_source": "llm",
+          "new_bad": [],
+          "seconds": 0.91
+        }
+      ]
+    }
+  }
+}

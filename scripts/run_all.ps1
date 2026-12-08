@@ -41,6 +41,7 @@ if (-not $SkipLlm) {
     Step "listings_search_eval"    { & $py -m pmsai.listings.search_eval }
     Step "portfolio_text2sql_eval" { & $py -m pmsai.portfolio.evaluate --tag v2 }
     Step "portfolio_text2sql_holdout" { & $py -m pmsai.portfolio.evaluate --tag holdout --questions portfolio_questions_holdout.json --no-adversarial }
+    Step "portfolio_answers_strict" { & $py -m pmsai.portfolio.rescore_answers }
     Step "actions_eval"            { & $py -m pmsai.actions.evaluate }
 }
 Write-Host "Done. Results are in results\."

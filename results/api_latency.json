@@ -1,0 +1,135 @@
+{
+  "base_url": "http://127.0.0.1:8600",
+  "ask": [
+    {
+      "question": "How many tenants are currently overdue on rent?",
+      "http": 200,
+      "ms": 4287,
+      "status": "ok",
+      "answer_source": "llm",
+      "answer": "There are 120 tenants currently overdue on rent."
+    },
+    {
+      "question": "Show rent collected per month in 2026.",
+      "http": 200,
+      "ms": 4285,
+      "status": "ok",
+      "answer_source": "llm",
+      "answer": "Rent collected per month in 2026 ranges from 4,193,350 ETB in November to 13,563,150 ETB in June. The dataset contains 12 rows covering the entire year."
+    },
+    {
+      "question": "What is my room occupancy rate as a percentage?",
+      "http": 200,
+      "ms": 2426,
+      "status": "ok",
+      "answer_source": "llm",
+      "answer": "Your room occupancy rate is 49%. The query returned one row with this value."
+    },
+    {
+      "question": "What are my total expenses by category this year?",
+      "http": 200,
+      "ms": 4866,
+      "status": "ok",
+      "answer_source": "llm",
+      "answer": "Your total expenses this year are 11,130,100 ETB for Repairs, 4,937,450 ETB for Utilities, 2,546,250 ETB for Staff, 2,108,900 ETB for Marketing, and 1,830,900 ETB for Services."
+    },
+    {
+      "question": "Which active leases end in the next 30 days? Show tenant and end date.",
+      "http": 200,
+      "ms": 5273,
+      "status": "ok",
+      "answer_source": "llm",
+      "answer": "There are 14 active leases ending in the next 30 days. The first few tenants include Nahom Tesfaye (ending 2026-12-14), Henok Tesfaye (ending 2026-12-14), and Michael Demere (ending 2026-12-14)."
+    }
+  ],
+  "recommendations": {
+    "total": 1813,
+    "cold_ms": 6908,
+    "warm_median_ms": 7
+  },
+  "explain": [
+    {
+      "type": "overdue_follow_up",
+      "http": 200,
+      "ms": 8412,
+      "source": "llm",
+      "checks": {
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": []
+      }
+    },
+    {
+      "type": "renewal_offer",
+      "http": 200,
+      "ms": 4087,
+      "source": "llm",
+      "checks": {
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": []
+      }
+    },
+    {
+      "type": "pre_due_reminder",
+      "http": 200,
+      "ms": 4323,
+      "source": "llm",
+      "checks": {
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": []
+      }
+    },
+    {
+      "type": "vacant_unit",
+      "http": 200,
+      "ms": 2579,
+      "source": "llm",
+      "checks": {
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": []
+      }
+    },
+    {
+      "type": "data_quality_check",
+      "http": 200,
+      "ms": 4200,
+      "source": "llm",
+      "checks": {
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": []
+      }
+    },
+    {
+      "type": "stale_issue",
+      "http": 200,
+      "ms": 2791,
+      "source": "llm",
+      "checks": {
+        "fields_ok": true,
+        "numbers_ok": true,
+        "unsupported_numbers": [],
+        "unknown_fields": []
+      }
+    }
+  ],
+  "llm": "lmstudio:qwen/qwen3.5-9b",
+  "summary": {
+    "ask_median_ms": 4287,
+    "ask_max_ms": 5273,
+    "ask_answers_from_llm": 5,
+    "recommendations_cold_ms": 6908,
+    "recommendations_warm_median_ms": 7,
+    "explain_median_ms": 4143.5,
+    "explain_from_llm": 6,
+    "explain_total": 6
+  }
+}

@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 
+from .. import grounding
 from ..llm import Llm, parse_json
 from .candidates import RULES, Action
 
@@ -56,15 +57,7 @@ def _numbers_in(obj) -> set[float]:
 def check_grounding(text: str, facts: dict, rule: str = "") -> list[str]:
     """Numbers must come from the facts or from the rule text the model was shown (thresholds)."""
     allowed = _numbers_in(facts) | {float(n.replace(",", "")) for n in NUMBER.findall(rule)}
-    bad = []
-    for n in NUMBER.findall(text or ""):
-        x = float(n.replace(",", ""))
-        if x < 10 and x == int(x):  # small counts like "1" or "2 periods" still need to match below
-            if x in allowed or x in (0, 1):
-                continue
-        if not any(abs(x - a) <= max(0.51, 0.005 * a) for a in allowed):
-            bad.append(n)
-    return bad
+    return grounding.unsupported(text, allowed)
 
 
 def template(action: Action) -> dict:

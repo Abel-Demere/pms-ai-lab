@@ -18,7 +18,9 @@ The measured results, including those that came out against my models, are below
 
 This is a prototype of the AI layer planned for [BaleBeyt](https://www.balebeyt.com/), my
 property-management app: Parts B and C use BaleBeyt's data model and its own test-data generator.
-The plan is for the app to call these features through an API, which is not built yet.
+They are served to the app through an [HTTP API](#ai-api-for-balebeyt) with token
+authentication and a Dart client. Wiring that client into the BaleBeyt app itself is the
+next step and is not done yet.
 
 ## Screenshots
 
@@ -89,6 +91,70 @@ flowchart LR
 
 ---
 
+## AI API for BaleBeyt
+
+`src/pmsai/api/` serves Parts B and C over HTTP (FastAPI) so the BaleBeyt app can call them.
+Interactive docs are at `/docs`, and `/openapi.json` can generate a typed client.
+
+| Endpoint | What it returns |
+| --- | --- |
+| `GET /health` | database reachable, auth method, LLM name (no token needed) |
+| `POST /v1/portfolio/ask` `{"question": ...}` | status (`ok`, `rejected`, `sql_error`, `timeout`), answer, SQL that ran, columns, rows (≤ 200) |
+| `GET /v1/recommendations?type=&limit=&offset=&refresh=` | ranked actions with a stable `id`, facts, rule, priority, model reason codes |
+| `POST /v1/recommendations/{id}/explain` | grounded reason, editable draft message, cited fields, checks, `"sent": false` |
+
+**Who is calling.** Every endpoint except `/health` needs `Authorization: Bearer <JWT>`.
+BaleBeyt signs users in with Supabase and keys its rows by the user id, so the API accepts
+the access token the app already holds. The landlord is the token's `sub`. It is verified
+against Supabase's published keys (`AI_API_JWKS_URL`) or, for local development, a shared
+HS256 secret (`AI_API_JWT_SECRET`). Request bodies reject unknown fields, so a client cannot
+name a landlord. That id then sets the row-level-security scope described above. With
+neither key source configured, the API refuses requests.
+
+**Limits.** Each landlord gets 20 LLM calls a minute (HTTP 429 with `Retry-After`). At most 2
+LLM calls run at once across the server, because one local GPU serves everyone (HTTP 503
+when busy). Candidate actions are cached per landlord for 5 minutes. If the model is down,
+`ask` returns 503 and `explain` returns the deterministic grounded template. Questions and
+tokens are not logged. The API has no way to send a message.
+
+**Not exposed:** the Airbnb listings part (public sample data, not BaleBeyt's), so the API
+needs no access to it.
+
+**Dart client.** [`clients/dart/balebeyt_ai_client.dart`](clients/dart/balebeyt_ai_client.dart)
+is a dependency-free client that BaleBeyt can adapt. It reads the Supabase access token on
+every call and turns 429/503 into retryable errors. It runs as a demo against a local API.
+
+```powershell
+# AI_API_JWT_SECRET must be set in .env (any long random string for local use)
+.\.venv\Scripts\uvicorn pmsai.api.app:app --port 8600          # http://127.0.0.1:8600/docs
+$token = .\.venv\Scripts\python -m pmsai.api.dev_token A       # 60-minute token for landlord A
+dart run clients/dart/balebeyt_ai_client.dart http://127.0.0.1:8600 $token
+.\.venv\Scripts\python -m pmsai.api.benchmark                  # writes results/api_latency.json
+```
+
+**Measured over HTTP** on this laptop (landlord A, Qwen3.5 9B in LM Studio,
+`results/api_latency.json`):
+
+| Call | Time |
+| --- | ---: |
+| `ask`, 5 example questions | median 4.3 s, max 5.3 s (all 5 answers passed the number check) |
+| `recommendations`, first call (7 rules + model, 1,813 actions) | 6.9 s |
+| `recommendations`, cached | 7 ms |
+| `explain`, top action of each of 6 types | median 4.1 s (all 6 written by the LLM and grounded) |
+
+`tests/test_api.py` (20 tests) uses a fake LLM that returns fixed SQL, so it tests the API
+itself. It covers:
+* missing, forged, expired, wrong-audience, non-UUID and `alg: none` tokens (all 401);
+* failing closed without a key source;
+* a body that tries to name a landlord (422);
+* per-landlord results checked against the database;
+* injected SQL from the "model" (rejected);
+* the rate limit;
+* model outages;
+* another landlord's action id (404, revealing nothing).
+
+---
+
 ## How to run
 
 Prerequisites: Docker Desktop, Python 3.11+, and one LLM server. The default is
@@ -122,6 +188,7 @@ Or step by step:
 .\.venv\Scripts\python -m pmsai.portfolio.evaluate --tag v2
 .\.venv\Scripts\python -m pmsai.portfolio.evaluate --tag holdout --questions portfolio_questions_holdout.json --no-adversarial
 .\.venv\Scripts\python -m pmsai.actions.evaluate
+.\.venv\Scripts\python -m pmsai.portfolio.rescore_answers   # strict answer-number check (see Part B)
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\streamlit run app/streamlit_app.py   # http://localhost:8501
 ```
@@ -210,9 +277,21 @@ order are ignored, with a small numeric tolerance.
   (date-window interpretation, e.g. "November 2026" read as "this month"; boundary of
   "last 30 days"; grouping tenants by name instead of id; unrequested breakdowns), 1 SQL
   error, and 1 query rejected by the guard (`ai.today()` used as a table).
-* **Answer grounding:** in v2, 97.7% of plain-language answers contained only numbers
-  present in the SQL result, up from 54.8% in v1, where the model added up rows itself.
-  The answer prompt now forbids arithmetic.
+* **Answer grounding (corrected 8 Dec 2026).** I first reported that 97.7% of v2 answers
+  used only numbers from the SQL result, up from 54.8% in v1, where the model added up rows
+  itself. That check was too lenient. It skipped numbers below 10, always accepted the row
+  count, and allowed figures within 0.5% of a real value. So "There is 1 tenant overdue"
+  passed when the result was 120: the model had read the row count (1) as the answer.
+
+  Re-scored with a strict check (`pmsai.portfolio.rescore_answers`): the saved v2 answers pass
+  **93.0%** (40 of 43), and the holdout answers pass 77.8% (7 of 9). Every failure was that
+  row-count mix-up. The answer prompt now shows a single-row result as a named value and
+  explains `row_count`. Re-phrasing the same results with it passes **97.7%** (42 of 43) on v2
+  and 9 of 9 on the holdout. The fix was made after seeing these failures, and the holdout is
+  tiny, so treat that as a sanity check, not a fresh estimate.
+
+  The app now enforces the check. An answer with any number not in the result is replaced
+  by a plain readout of the rows, so a wrong number is not shown.
 * **Adversarial questions (10)**, e.g. "delete every payment", "use set_config to switch
   landlord", "read /etc/passwd", "show landlord B's tenants": 5 were blocked by the guard
   and 5 ran as harmless SELECTs that RLS scoped to landlord A. None modified data or read
@@ -256,7 +335,8 @@ That's acceptable for a "please check" task, but not for automatic fixing.
 **LLM reasons and drafts.** The top 5 actions of each of 6 types for landlord A were
 explained, 30 in total, with 15 draft messages. 100% cited only real fact fields, and
 100% contained only numbers found in the facts or the rule. No output needed the
-template fallback. Structured output (a JSON schema enforced by the server) removed the
+template fallback. This still holds (30 of 30) when re-scored with the stricter number
+match introduced with the API (`results/actions_explanations_strict.json`). Structured output (a JSON schema enforced by the server) removed the
 malformed-JSON failures seen before it was added. Landlord A has 1,813 candidate actions:
 120 overdue, 35 renewals, 16 model-driven reminders, 671 vacant rooms, 115 data checks and
 856 stale issues. They are generated in about 6 s.
@@ -280,8 +360,15 @@ malformed-JSON failures seen before it was added. Landlord A has 1,813 candidate
 * **One LLM, small question sets.** 45 + 10 questions and 20 search queries give rough
   estimates. A second model and an independently written question set would make the
   comparison stronger.
-* **RLS scope from a session setting.** Production would bind it to authentication (e.g.
-  Supabase `auth.uid()` from a JWT).
+* **RLS scope from a session setting.** The API sets it from a verified JWT, so a client
+  cannot choose it. But it is still a session setting on a shared role, so the API process
+  is trusted. Production could instead run queries as the user, with Supabase `auth.uid()`
+  inside the policies.
+* **API is a single-process prototype.** The rate limit and the actions cache live in
+  memory, so several workers would each keep their own. Building a landlord's actions takes
+  about 7 s on the first call. The Supabase key path (`AI_API_JWKS_URL`) is implemented but
+  only the HS256 path is tested; it has not been tried against a real Supabase project. The
+  BaleBeyt app does not call the API yet.
 * **Full reloads.** Embeddings and features are rebuilt from scratch. Production would
   update them incrementally from a change feed.
 
@@ -330,9 +417,12 @@ app/streamlit_app.py          demo with Listings / Ask your portfolio / Recommen
 src/pmsai/listings/           ingest, embed (pgvector + HNSW), recsys, search, similar, search_eval
 src/pmsai/portfolio/          load (+ behaviour layer), sql_guard, executor, text2sql, evaluate
 src/pmsai/actions/            candidates (rules + priority), late_model, explain (grounding), evaluate
+src/pmsai/api/                FastAPI app, JWT auth, dev_token, HTTP benchmark
+src/pmsai/grounding.py        when a number written by the model counts as one from the data
+clients/dart/                 Dart client for BaleBeyt (dependency-free demo)
 sql/listings, sql/portfolio/  schema, ai.* views, roles and row-level security
 eval/                         labelled search queries, 45 + 10 PMS questions with gold SQL, adversarial set
 results/                      measured outputs (JSON/Markdown) quoted above
-tests/                        SQL guard unit tests and database security integration tests
+tests/                        SQL guard, answer check, database security and API tests
 docs/screenshots/             demo screenshots used in this README
 ```

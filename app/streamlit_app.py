@@ -114,6 +114,9 @@ with tab_ask:
             st.error(f"{answer.error_kind}: {answer.error}")
         else:
             st.success(answer.answer)
+            if answer.answer_source == "readout":
+                st.caption(f"The model's wording had numbers not in the result ({', '.join(answer.unsupported_numbers)}), "
+                           "so this is a plain readout of the rows.")
         if answer.sql:
             st.markdown("**SQL used**")
             st.code(answer.result.sql if answer.result else answer.sql, language="sql")

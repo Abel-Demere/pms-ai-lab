@@ -1,0 +1,219 @@
+{
+  "summary": {
+    "explanations": 30,
+    "lenient_check_passed": 30,
+    "strict_check_passed": 30
+  },
+  "details": [
+    {
+      "type": "overdue_follow_up",
+      "subject": "Rahel Bekele - Lakeview Whole-Floor 18 Floor",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "overdue_follow_up",
+      "subject": "Michael Abebe - Room 0204",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "overdue_follow_up",
+      "subject": "Abel Kebede - Room 0305",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "overdue_follow_up",
+      "subject": "Hana Getachew - Room 0305",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "overdue_follow_up",
+      "subject": "Hana Fikadu - Crown Standalone-Room 58 Room",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "renewal_offer",
+      "subject": "Rahel Mekonnen - Room 0205",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "renewal_offer",
+      "subject": "Tesfaye Assefa - Blue Nile Whole-Floor 9 Floor",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "renewal_offer",
+      "subject": "Bereket Abebe - Room 0103",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "renewal_offer",
+      "subject": "Nahom Tesfaye - Room 0305",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "renewal_offer",
+      "subject": "Bereket Mekonnen - Room 0102",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "pre_due_reminder",
+      "subject": "Michael Abebe - Room 0110",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "vacant_unit",
+      "subject": "Room 0609 - Green Valley Site-Complex 2 Site",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "vacant_unit",
+      "subject": "Room 0202 - Crown Root-Building 4 Building",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "vacant_unit",
+      "subject": "Room 0506 - Green Valley Site-Complex 2 Site",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "vacant_unit",
+      "subject": "Room 0202 - Hilltop Whole-Building 14 Building",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "vacant_unit",
+      "subject": "Room 0307 - Green Valley Site-Complex 2 Site",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "pre_due_reminder",
+      "subject": "Ermias Tefera - Room 0203",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "pre_due_reminder",
+      "subject": "Saron Kassahun - Horizon Whole-Floor 12 Floor",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "pre_due_reminder",
+      "subject": "Hana Wolde - Room 0103",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "pre_due_reminder",
+      "subject": "Henok Kebede - Room 0201",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "data_quality_check",
+      "subject": "Expense Repairs 2025-10-21",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "data_quality_check",
+      "subject": "Expense Repairs 2026-08-02",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "data_quality_check",
+      "subject": "Expense Repairs 2025-10-21",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "data_quality_check",
+      "subject": "Expense Staff 2026-02-22",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "data_quality_check",
+      "subject": "Expense Marketing 2025-08-05",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "stale_issue",
+      "subject": "Leaking pipe - Cedar Site-Complex 1 Building 1",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "stale_issue",
+      "subject": "Power outage - Room 0101",
+      "candidates": 3,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "stale_issue",
+      "subject": "Leaking pipe - Room 0104",
+      "candidates": 4,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "stale_issue",
+      "subject": "Damaged door lock - Room 0105",
+      "candidates": 2,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    },
+    {
+      "type": "stale_issue",
+      "subject": "Paint peeling - Room 0106",
+      "candidates": 1,
+      "lenient_numbers_ok": true,
+      "strict_unsupported": []
+    }
+  ]
+}

@@ -13,7 +13,9 @@ import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from .. import db
+import psycopg
+
+from .. import config, grounding
 from ..llm import Llm, strip_fences
 from .executor import QueryResult, execute
 from .sql_guard import AI_VIEWS, SqlRejected
@@ -23,7 +25,9 @@ SQL_RULES = "Return only one PostgreSQL SELECT statement, with no explanation an
 
 @lru_cache(maxsize=1)
 def bare_schema() -> str:
-    with db.admin(vector=False) as conn:
+    # The read-only role sees exactly the ai.* view columns, so no admin connection is needed
+    # (this also runs inside API requests).
+    with psycopg.connect(config.READONLY_DATABASE_URL) as conn:
         rows = conn.execute("""SELECT table_name, string_agg(column_name, ', ' ORDER BY ordinal_position)
                                FROM information_schema.columns WHERE table_schema = 'ai'
                                GROUP BY table_name ORDER BY table_name""").fetchall()
@@ -108,7 +112,56 @@ def clean_sql(text: str) -> str:
 ANSWER_SYSTEM = """You answer a landlord's question using ONLY the query result given. Be brief (1-3 sentences),
 use the numbers exactly as given (you may round money to whole ETB and add thousands separators), and say
 when the result is empty. Never add up, average or otherwise calculate new numbers yourself; if the result
-is a list, describe the first few rows and say how many rows there are. Do not mention SQL."""
+is a list, describe the first few rows and say how many rows there are. "row_count" is how many rows the
+query returned, not a value in the data: the answer to a count question is the value in the row. Do not
+mention SQL."""
+
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _numbers(value) -> set[float]:
+    if isinstance(value, bool) or value is None:
+        return set()
+    if isinstance(value, (int, float)):
+        v = float(value)
+        out = {v, round(v), round(v, 1), round(v, 2)}
+        if 0 < abs(v) < 1:  # a share may be written as a percentage
+            out |= {round(v * 100), round(v * 100, 1)}
+        return out
+    return {float(n.replace(",", "")) for n in NUMBER.findall(str(value))}  # also splits ISO dates
+
+
+def unsupported_numbers(text: str, rows: list[tuple], question: str = "", truncated: bool = False) -> list[str]:
+    """Numbers in an answer that are not in the first 30 result rows or the question.
+
+    Every number counts, including small ones ("1 tenant" when the result says 120). The row
+    count is allowed only when there are several rows, where "12 months" is a real fact; with a
+    single row, a "1" is far more likely to be the row count mistaken for the value."""
+    allowed = {float(n.replace(",", "")) for n in NUMBER.findall(question)}
+    if len(rows) > 1 or truncated:
+        allowed.add(float(len(rows)))
+    for row in rows[:30]:
+        for value in row:
+            allowed |= _numbers(value)
+    return grounding.unsupported(text, allowed)
+
+
+def _plain(value) -> str:
+    if isinstance(value, float):
+        return f"{value:,.2f}".rstrip("0").rstrip(".")
+    if isinstance(value, int) and not isinstance(value, bool):
+        return f"{value:,}"
+    return str(value)
+
+
+def readout(result: QueryResult) -> str:
+    """Deterministic answer used when the model's wording fails the number check."""
+    if not result.rows:
+        return "No rows matched."
+    if len(result.rows) == 1:
+        return "; ".join(f"{c}: {_plain(v)}" for c, v in zip(result.columns, result.rows[0])) + "."
+    more = f" (first {len(result.rows)} shown)" if result.truncated else ""
+    return f"{len(result.rows)} rows{more}; see the table."
 
 
 @dataclass
@@ -121,6 +174,8 @@ class Answer:
     error_kind: str | None = None          # rejected | sql_error | timeout | llm_error
     llm_seconds: float = 0.0
     rewrites: list[str] = field(default_factory=list)
+    answer_source: str | None = None       # llm | readout (the model's numbers did not match the result)
+    unsupported_numbers: list[str] = field(default_factory=list)
 
 
 def generate_sql(llm: Llm, question: str, style: str) -> tuple[str, float]:
@@ -149,12 +204,27 @@ def ask(llm: Llm, question: str, landlord_id: str, style: str = "schema_examples
         out.error_kind = "timeout" if "statement timeout" in message else "sql_error"
         return out
     if with_answer:
-        preview = {"columns": out.result.columns, "rows": out.result.rows[:30],
-                   "total_rows": len(out.result.rows), "truncated": out.result.truncated}
-        try:
-            reply = llm.chat(ANSWER_SYSTEM, f"Question: {question}\nResult: {json.dumps(preview, default=str)}",
-                             max_tokens=250)
-            out.answer = reply.text.strip()
-        except Exception as error:
-            out.answer = f"(Could not phrase an answer: {error}. The table below is the result.)"
+        phrase_answer(llm, question, out)
     return out
+
+
+def phrase_answer(llm: Llm, question: str, out: Answer) -> None:
+    """Ask the model to word the result, then check every number; fall back to a readout."""
+    result = out.result
+    if len(result.rows) == 1:
+        preview = {"row": dict(zip(result.columns, result.rows[0])), "row_count": 1}
+    else:
+        preview = {"columns": result.columns, "rows": result.rows[:30], "row_count": len(result.rows),
+                   "truncated": result.truncated}
+    try:
+        reply = llm.chat(ANSWER_SYSTEM, f"Question: {question}\nResult: {json.dumps(preview, default=str)}",
+                         max_tokens=250)
+        text = reply.text.strip()
+    except Exception:
+        out.answer, out.answer_source = readout(result), "readout"
+        return
+    out.unsupported_numbers = unsupported_numbers(text, result.rows, question, result.truncated)
+    if out.unsupported_numbers:
+        out.answer, out.answer_source = readout(result), "readout"
+    else:
+        out.answer, out.answer_source = text, "llm"

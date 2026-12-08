@@ -22,7 +22,7 @@ from .. import config, db
 from ..config import llm_settings
 from ..llm import Llm
 from .executor import execute
-from .text2sql import ask
+from .text2sql import ask, unsupported_numbers
 
 LANDLORD_A = "c28b2aa8-e123-5ca6-8719-fc30f3e69f5f"
 DATE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
@@ -107,26 +107,10 @@ def classify(answer) -> str:
     return "wrong result"
 
 
-NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
-
-
 def answer_grounded(text: str, rows, question: str = "") -> bool:
-    """Every number with 2+ digits in the answer appears (after rounding) in the result,
-    in the question (e.g. a year) or is the row count."""
-    values = {float(len(rows))} | {float(n.replace(",", "")) for n in NUMBER.findall(question)}
-    for r in rows[:30]:
-        for v in r:
-            if isinstance(v, (int, float)):
-                values |= {round(float(v)), round(float(v), 1), round(float(v), 2)}
-            elif isinstance(v, str):
-                values |= {float(n.replace(",", "")) for n in NUMBER.findall(v)}
-    for n in NUMBER.findall(text or ""):
-        x = float(n.replace(",", ""))
-        if abs(x) < 10:
-            continue
-        if not any(abs(x - v) <= max(0.51, 0.005 * abs(v)) for v in values):
-            return False
-    return True
+    """Every number in the answer appears in the result rows or the question (strict check
+    shared with the app; see text2sql.unsupported_numbers)."""
+    return not unsupported_numbers(text, rows, question)
 
 
 def main():
@@ -158,10 +142,12 @@ def main():
             correct += ok
             if reason:
                 failures[reason] += 1
-            grounded = answer_grounded(answer.answer, answer.result.rows, q["question"]) if (answer.answer and answer.result) else None
+            # The model's own wording passed the number check (otherwise the app shows a readout).
+            grounded = (answer.answer_source == "llm") if answer.answer_source else None
             details.append({"id": q["id"], "question": q["question"], "correct": ok, "failure": reason,
                             "detail": why, "sql": answer.sql, "rewrites": answer.rewrites,
-                            "answer": answer.answer, "answer_numbers_grounded": grounded})
+                            "answer": answer.answer, "answer_source": answer.answer_source,
+                            "unsupported_numbers": answer.unsupported_numbers, "answer_numbers_grounded": grounded})
             print(style, q["id"], "OK " if ok else "BAD", reason or "", "|", (answer.sql or "")[:110].replace("\n", " "),
                   flush=True)
         answered = [d for d in details if d["answer_numbers_grounded"] is not None]
@@ -169,7 +155,7 @@ def main():
             "execution_accuracy": round(correct / len(questions), 3), "correct": correct,
             "failure_reasons": dict(failures.most_common()),
             "guard_rewrites_applied": sum(bool(d["rewrites"]) for d in details),
-            "answers_with_all_numbers_grounded": (round(sum(d["answer_numbers_grounded"] for d in answered)
+            "model_answers_passing_number_check": (round(sum(d["answer_numbers_grounded"] for d in answered)
                                                         / len(answered), 3) if answered else None),
             "median_llm_seconds_per_sql": round(sorted(llm_seconds)[len(llm_seconds) // 2], 2),
             "total_seconds": round(time.perf_counter() - started, 1), "details": details}
